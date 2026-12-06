@@ -1,0 +1,2418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arpit's Tuition Manager • Fees, Profiles & Tests</title>
+    <!-- Tailwind CSS for responsive and modern mobile-first design -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Font: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="text-gray-800 pb-24">
+
+    <!-- ========================================================= -->
+    <!-- PUBLIC VIEW: STUDENT SELF-REGISTRATION PORTAL             -->
+    <!-- ========================================================= -->
+    <div id="publicRegistrationPortal" class="hidden min-h-screen bg-gradient-to-b from-indigo-600 via-indigo-50 to-gray-100 pb-12">
+        <!-- Portal Header -->
+        <div class="bg-indigo-600 text-white pt-6 pb-10 px-4 rounded-b-3xl shadow-md">
+            <div class="max-w-md mx-auto">
+                <div class="flex items-center justify-between mb-3">
+                    <span class="px-3 py-1 bg-indigo-500/70 border border-indigo-400/40 rounded-full text-[11px] font-semibold">
+                        📝 New Student Admission Form
+                    </span>
+                    <button id="exitPublicPreviewBtn" class="hidden text-xs bg-white/20 hover:bg-white/30 text-white px-3 py-1.5 rounded-xl font-bold transition">
+                        ← Back to Teacher Mode
+                    </button>
+                </div>
+                <h1 class="text-2xl font-extrabold tracking-tight">Arpit's Tuition Classes</h1>
+                <p class="text-xs text-indigo-100 mt-1">Prayagraj • Class 6, 7 & 8 • Apni details bharein aur registration submit karein</p>
+            </div>
+        </div>
+
+        <div class="max-w-md mx-auto px-4 -mt-6">
+            <!-- Registration Form Card -->
+            <div id="publicRegFormCard" class="bg-white rounded-3xl p-5 shadow-xl border border-indigo-100 space-y-4">
+                <div class="border-b border-gray-100 pb-3">
+                    <h2 class="text-base font-bold text-gray-900">Student Registration Details</h2>
+                    <p class="text-[11px] text-gray-500 mt-0.5">Kripya apni sahi jankari bharein. Aapka data bilkul surakshit rahega.</p>
+                </div>
+
+                <form id="publicStudentRegForm" class="space-y-3.5">
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-700 mb-1">Student Ka Poora Naam *</label>
+                        <input type="text" id="pubStudentName" required placeholder="Jaise: Aarav Sharma" 
+                            class="w-full px-3.5 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-700 mb-1">Class *</label>
+                            <select id="pubStudentClass" class="w-full px-3 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                                <option value="Class 6">Class 6</option>
+                                <option value="Class 7">Class 7</option>
+                                <option value="Class 8" selected>Class 8</option>
+                                <option value="Class 5">Class 5</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-700 mb-1">Preferred Batch Time</label>
+                            <input type="text" id="pubBatchTime" placeholder="Jaise: 4:00 PM - 5:00 PM" 
+                                class="w-full px-3 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-700 mb-1">Subjects *</label>
+                        <input type="text" id="pubSubjects" required placeholder="Maths, Science, English Grammar" value="Maths & Science"
+                            class="w-full px-3.5 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-700 mb-1">Parent / Guardian Name *</label>
+                            <input type="text" id="pubParentName" required placeholder="Mr. Rajesh Sharma" 
+                                class="w-full px-3.5 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-700 mb-1">Parent WhatsApp No. (+91) *</label>
+                            <input type="tel" id="pubParentPhone" required placeholder="9876543210" 
+                                class="w-full px-3.5 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-700 mb-1">School Name *</label>
+                        <input type="text" id="pubSchoolName" required placeholder="Apne school ka naam likhein" 
+                            class="w-full px-3.5 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-700 mb-1">Home Address / Mohalla *</label>
+                        <input type="text" id="pubAddress" required placeholder="Apna poora pata likhein" 
+                            class="w-full px-3.5 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    </div>
+
+                    <div class="pt-2">
+                        <button type="submit" id="pubSubmitBtn" class="w-full py-3.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm rounded-2xl shadow-lg shadow-indigo-600/25 active:scale-98 transition">
+                            ✅ Registration Submit Karein
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Registration Success Confirmation Screen -->
+            <div id="publicRegSuccessCard" class="hidden bg-white rounded-3xl p-6 shadow-xl border border-emerald-200 text-center space-y-4">
+                <div class="w-16 h-16 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto text-3xl">🎉</div>
+                <div>
+                    <h2 class="text-xl font-extrabold text-gray-900">Registration Successful!</h2>
+                    <p id="pubSuccessSubtext" class="text-xs text-gray-600 mt-1.5 leading-relaxed">
+                        Aapki details safely submit ho gayi hain. Arpit Sir jald hi aapki details review karke batch confirm karenge.
+                    </p>
+                </div>
+                <div id="pubSummaryBox" class="bg-gray-50 p-3.5 rounded-2xl border border-gray-100 text-left text-xs space-y-1"></div>
+                <div class="space-y-2.5 pt-2">
+                    <button id="pubNotifyTeacherWABtn" class="w-full py-3 bg-green-600 hover:bg-green-700 text-white font-bold text-xs rounded-xl shadow-xs flex items-center justify-center gap-2">
+                        <span>📲</span> Arpit Sir ko WhatsApp Confirmation Bhejein
+                    </button>
+                    <button id="pubRegisterAnotherBtn" class="w-full py-2.5 bg-gray-100 hover:bg-gray-200 text-gray-700 font-semibold text-xs rounded-xl">
+                        + Ek Aur Student Register Karein
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- PRIVATE VIEW: TEACHER ADMIN DASHBOARD                     -->
+    <!-- ========================================================= -->
+    <div id="teacherAdminDashboard">
+
+    <!-- Top Sticky Header -->
+    <header class="bg-indigo-600 text-white sticky top-0 z-30 shadow-md rounded-b-2xl">
+        <div class="max-w-xl mx-auto px-4 py-3 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+                <div>
+                    <h1 class="text-lg sm:text-xl font-bold tracking-tight flex items-center gap-2">
+                        <span>📚</span> Arpit's Tuition Manager
+                    </h1>
+                    <p class="text-[11px] text-indigo-100">Class 6, 7 & 8 • Fees, Profiles & Test Results</p>
+                </div>
+                
+                <!-- Cloud Sync & Settings Button -->
+                <div class="flex items-center gap-2">
+                    <div id="syncStatusBadge" class="flex items-center gap-1.5 bg-indigo-800/70 border border-indigo-400/30 px-2.5 py-1 rounded-full text-[11px] font-medium">
+                        <span id="syncDot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+                        <span id="syncText">Connecting...</span>
+                    </div>
+                    <button id="openSettingsModalBtn" title="Teacher WhatsApp Settings" class="p-2 bg-indigo-700/90 hover:bg-indigo-800 border border-indigo-400/30 rounded-xl active:scale-95 transition">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Shareable Student Self-Registration Link Strip -->
+            <div class="flex items-center gap-2 bg-indigo-700/75 border border-indigo-400/30 p-2 rounded-xl">
+                <button id="copyRegLinkBtn" class="flex-1 py-1.5 px-2.5 bg-white text-indigo-700 hover:bg-indigo-50 text-xs font-bold rounded-lg shadow-xs flex items-center justify-center gap-1.5 active:scale-98 transition">
+                    <span>🔗</span> Copy Student Registration Link
+                </button>
+                <button id="shareRegWhatsAppBtn" title="Share Link on WhatsApp" class="py-1.5 px-2.5 bg-green-500 hover:bg-green-600 text-white text-xs font-bold rounded-lg shadow-xs flex items-center gap-1 active:scale-98 transition">
+                    <span>📲</span> Share
+                </button>
+                <button id="previewPublicFormBtn" title="Preview Student Form" class="py-1.5 px-2.5 bg-indigo-900/80 hover:bg-indigo-950 text-indigo-100 text-xs font-semibold rounded-lg border border-indigo-400/30 transition">
+                    👁️ Form
+                </button>
+            </div>
+
+            <!-- Auth Account Strip & Month Navigation -->
+            <div class="flex items-center justify-between gap-2 pt-1.5 border-t border-indigo-500/40">
+                <div id="authContainer" class="flex items-center gap-2 min-w-0">
+                    <button id="googleSignInBtn" class="hidden items-center gap-1.5 bg-white text-indigo-700 hover:bg-indigo-50 px-3 py-1.5 rounded-xl text-xs font-bold shadow-xs active:scale-95 transition">
+                        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24"><path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z"/><path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"/></svg>
+                        <span>Google Sign-In</span>
+                    </button>
+                    <div id="userProfileInfo" class="hidden items-center gap-2 min-w-0">
+                        <div class="w-7 h-7 rounded-full bg-indigo-400/30 border border-indigo-300/40 flex items-center justify-center text-xs font-bold shrink-0" id="userAvatarInitial">A</div>
+                        <div class="truncate">
+                            <p id="userDisplayName" class="text-xs font-semibold truncate leading-tight">Arpit Verma</p>
+                            <p id="userDisplayEmail" class="text-[10px] text-indigo-200 truncate leading-tight">Cloud Account</p>
+                        </div>
+                        <button id="signOutBtn" title="Sign Out" class="ml-1 p-1.5 text-indigo-200 hover:text-white rounded-lg hover:bg-indigo-700/60 transition">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Month Navigation -->
+                <div class="flex items-center bg-indigo-700/80 rounded-xl p-1 border border-indigo-500/50 shrink-0">
+                    <button id="prevMonthBtn" class="p-1.5 hover:bg-indigo-600 rounded-lg active:scale-95 transition" aria-label="Previous Month">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"/></svg>
+                    </button>
+                    <span id="currentMonthLabel" class="px-2 text-xs sm:text-sm font-semibold min-w-[85px] text-center">Dec 2026</span>
+                    <button id="nextMonthBtn" class="p-1.5 hover:bg-indigo-600 rounded-lg active:scale-95 transition" aria-label="Next Month">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Main Navigation Tabs: Fees | Students | Tests & Marks -->
+            <nav class="grid grid-cols-3 gap-1.5 bg-indigo-800/60 p-1 rounded-xl">
+                <button data-tab="fees" class="main-tab-btn py-2 px-2 rounded-lg text-xs font-bold bg-white text-indigo-700 shadow-xs transition">
+                    💰 Fees & Hisaab
+                </button>
+                <button data-tab="students" class="main-tab-btn py-2 px-2 rounded-lg text-xs font-semibold text-indigo-100 hover:bg-indigo-700/50 transition">
+                    👨‍🎓 Students (<span id="tabStudentCount">0</span>)
+                </button>
+                <button data-tab="tests" class="main-tab-btn py-2 px-2 rounded-lg text-xs font-semibold text-indigo-100 hover:bg-indigo-700/50 transition relative">
+                    📝 Tests & Marks
+                    <span id="testAlertDot" class="hidden absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-amber-400 animate-ping"></span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="max-w-xl mx-auto px-4 pt-4 space-y-4">
+
+        <!-- GLOBAL ALERT 0: New Student Self-Registrations Pending Approval -->
+        <section id="newRegistrationsBanner" class="hidden bg-blue-50 border-l-4 border-blue-600 p-3.5 rounded-2xl shadow-sm space-y-2.5">
+            <div class="flex items-start justify-between gap-2">
+                <div class="flex items-start gap-2.5">
+                    <span class="text-xl leading-none">🆕</span>
+                    <div>
+                        <h2 class="text-sm font-bold text-blue-950">
+                            <span id="newRegCountBadge">0</span> Naye Student Ne Register Kiya Hai!
+                        </h2>
+                        <p class="text-xs text-blue-800 mt-0.5">Inki details check karke Monthly Fee aur Due Tarikh set karein.</p>
+                    </div>
+                </div>
+            </div>
+            <div id="newRegistrationsQueueList" class="space-y-2"></div>
+        </section>
+
+        <!-- GLOBAL ALERT 1: Tomorrow / Upcoming Test Alert Banner -->
+        <section id="tomorrowTestBanner" class="hidden bg-purple-50 border-l-4 border-purple-600 p-3.5 rounded-2xl shadow-sm space-y-2.5">
+            <div class="flex items-start gap-2.5">
+                <span class="text-xl leading-none">📅</span>
+                <div class="flex-1">
+                    <div class="flex items-center justify-between gap-2">
+                        <h2 id="tomorrowTestTitle" class="text-sm font-bold text-purple-950">Kal Test Hai! (1-Day Advance Alert)</h2>
+                        <span id="tomorrowTestBadge" class="px-2 py-0.5 bg-purple-200 text-purple-900 text-[10px] font-bold rounded-full">Tomorrow</span>
+                    </div>
+                    <p id="tomorrowTestDetails" class="text-xs text-purple-800 mt-0.5 leading-relaxed"></p>
+                </div>
+            </div>
+            <div class="flex gap-2">
+                <button id="openTestNotifyQueueBtn" class="flex-1 py-2 px-3 bg-purple-600 hover:bg-purple-700 text-white text-xs font-bold rounded-xl shadow-xs flex items-center justify-center gap-1.5 active:scale-98 transition">
+                    <span>📲</span> Parents ko Kal ke Test ka WhatsApp Bhejein
+                </button>
+            </div>
+        </section>
+
+        <!-- GLOBAL ALERT 2: Fees Due / Overdue Banner + Self WhatsApp Reminder -->
+        <section id="dueAlertBanner" class="hidden bg-amber-50 border-l-4 border-amber-500 p-3.5 rounded-2xl shadow-sm space-y-2.5">
+            <div class="flex items-start gap-2.5">
+                <span class="text-xl leading-none">🔔</span>
+                <div class="flex-1">
+                    <h2 class="text-sm font-bold text-amber-950">Fees Lene Ka Time Aa Gaya Hai!</h2>
+                    <p id="dueAlertText" class="text-xs text-amber-800 mt-0.5 leading-relaxed"></p>
+                </div>
+            </div>
+            <button id="sendSelfWhatsAppBtn" class="w-full py-2.5 px-3 bg-green-600 hover:bg-green-700 text-white text-xs font-bold rounded-xl shadow-xs flex items-center justify-center gap-2 active:scale-98 transition">
+                <span>📲</span> Apne WhatsApp Par Reminder Bhejein (Self List)
+            </button>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- TAB 1: FEES & HISAAB VIEW                                 -->
+        <!-- ========================================================= -->
+        <div id="tabViewFees" class="space-y-4">
+            <!-- Summary Dashboard -->
+            <section class="grid grid-cols-2 gap-3">
+                <div class="bg-white p-3.5 rounded-2xl shadow-xs border border-gray-100">
+                    <p class="text-xs font-medium text-gray-500">Total Expected</p>
+                    <p id="statTotalExpected" class="text-xl font-bold text-indigo-600 mt-0.5">₹0</p>
+                    <p class="text-[11px] text-gray-400 mt-0.5"><span id="statTotalStudents">0</span> Students</p>
+                </div>
+                <div class="bg-emerald-50 p-3.5 rounded-2xl shadow-xs border border-emerald-100">
+                    <p class="text-xs font-medium text-emerald-700">Collected (Mil Gaya)</p>
+                    <p id="statCollected" class="text-xl font-bold text-emerald-700 mt-0.5">₹0</p>
+                    <p id="statCollectedBreakdown" class="text-[11px] text-emerald-600 mt-0.5">Cash: ₹0 • UPI: ₹0</p>
+                </div>
+                <div class="bg-rose-50 p-3.5 rounded-2xl shadow-xs border border-rose-100">
+                    <p class="text-xs font-medium text-rose-700">Pending (Baaki Hai)</p>
+                    <p id="statPending" class="text-xl font-bold text-rose-700 mt-0.5">₹0</p>
+                    <p class="text-[11px] text-rose-600 mt-0.5"><span id="statPendingCount">0</span> Pending</p>
+                </div>
+                <div class="bg-amber-50 p-3.5 rounded-2xl shadow-xs border border-amber-100">
+                    <p class="text-xs font-medium text-amber-800">Due Today / Overdue</p>
+                    <p id="statDueCount" class="text-xl font-bold text-amber-700 mt-0.5">0</p>
+                    <p class="text-[11px] text-amber-600 mt-0.5">Fees lena yaad rakhein</p>
+                </div>
+            </section>
+
+            <!-- Generate Current Month Fee Entries from Profiles Banner -->
+            <section id="syncMonthStudentsBanner" class="hidden bg-indigo-50 border border-indigo-200 p-4 rounded-2xl text-center space-y-2.5">
+                <p class="text-sm font-medium text-indigo-900">
+                    <span id="syncBannerText">Is mahine (<span id="cfMonthName"></span>) ke liye sabhi students ki fee list banayein.</span>
+                </p>
+                <button id="generateMonthFeesBtn" class="w-full py-2.5 px-4 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold rounded-xl shadow-xs active:scale-98 transition">
+                    📥 Sabhi Students Ki Fee List Taiyar Karein
+                </button>
+            </section>
+
+            <!-- Search & Filter Controls -->
+            <section class="space-y-2.5">
+                <div class="relative">
+                    <input type="text" id="feeSearchInput" placeholder="Student ka naam ya class search karein..." 
+                        class="w-full pl-10 pr-4 py-2.5 bg-white border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 shadow-xs">
+                    <svg class="w-4 h-4 text-gray-400 absolute left-3.5 top-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                    </svg>
+                </div>
+
+                <!-- Filter Pills -->
+                <div class="flex items-center gap-2 overflow-x-auto no-scrollbar py-0.5">
+                    <button data-filter="all" class="filter-btn active px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-indigo-600 text-white shadow-xs transition">
+                        All (<span id="countAll">0</span>)
+                    </button>
+                    <button data-filter="due" class="filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-white text-gray-600 border border-gray-200 transition">
+                        🔔 Due / Overdue (<span id="countDue">0</span>)
+                    </button>
+                    <button data-filter="pending" class="filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-white text-gray-600 border border-gray-200 transition">
+                        ⏳ All Pending (<span id="countPending">0</span>)
+                    </button>
+                    <button data-filter="paid" class="filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-white text-gray-600 border border-gray-200 transition">
+                        ✅ Paid (<span id="countPaid">0</span>)
+                    </button>
+                </div>
+            </section>
+
+            <!-- Fee Cards Container -->
+            <section id="feeListContainer" class="space-y-3"></section>
+        </div>
+
+        <!-- ========================================================= -->
+        <!-- TAB 2: STUDENT PROFILES VIEW                              -->
+        <!-- ========================================================= -->
+        <div id="tabViewStudents" class="hidden space-y-4">
+            <div class="flex items-center justify-between gap-2">
+                <div>
+                    <h2 class="text-base font-bold text-gray-800">Sabhi Students Ki Full Profile</h2>
+                    <p class="text-xs text-gray-500">Kisi bhi student par tap karke puri detail aur test history dekhein</p>
+                </div>
+                <button onclick="openStudentFormModal()" class="px-3.5 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold rounded-xl shadow-xs shrink-0">
+                    + Naya Student
+                </button>
+            </div>
+
+            <!-- Class Filter for Profiles -->
+            <div class="flex items-center gap-2 overflow-x-auto no-scrollbar">
+                <button data-class-filter="all" class="class-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-indigo-600 text-white">All Classes</button>
+                <button data-class-filter="Class 6" class="class-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-white text-gray-600 border border-gray-200">Class 6</button>
+                <button data-class-filter="Class 7" class="class-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-white text-gray-600 border border-gray-200">Class 7</button>
+                <button data-class-filter="Class 8" class="class-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-white text-gray-600 border border-gray-200">Class 8</button>
+            </div>
+
+            <div class="relative">
+                <input type="text" id="profileSearchInput" placeholder="Naam, Parent naam, School ya Batch search karein..." 
+                    class="w-full pl-10 pr-4 py-2.5 bg-white border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 shadow-xs">
+                <svg class="w-4 h-4 text-gray-400 absolute left-3.5 top-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                </svg>
+            </div>
+
+            <section id="studentProfilesList" class="space-y-3"></section>
+        </div>
+
+        <!-- ========================================================= -->
+        <!-- TAB 3: TESTS & MARKS VIEW                                 -->
+        <!-- ========================================================= -->
+        <div id="tabViewTests" class="hidden space-y-4">
+            <div class="flex items-center justify-between gap-2">
+                <div>
+                    <h2 class="text-base font-bold text-gray-800">Test Schedule & Marks</h2>
+                    <p class="text-xs text-gray-500">Test set karein, 1 din pehle alert bhejein aur marks update karein</p>
+                </div>
+                <button id="openCreateTestModalBtn" class="px-3.5 py-2 bg-purple-600 hover:bg-purple-700 text-white text-xs font-bold rounded-xl shadow-xs shrink-0 flex items-center gap-1">
+                    <span>+</span> Naya Test
+                </button>
+            </div>
+
+            <section id="testsListContainer" class="space-y-3"></section>
+        </div>
+
+        <!-- Backup & Data Safety Section (Visible at bottom) -->
+        <section class="pt-4 border-t border-gray-200">
+            <div class="bg-white p-4 rounded-2xl border border-gray-100 shadow-xs space-y-3">
+                <div>
+                    <h3 class="text-xs font-bold text-gray-700 uppercase tracking-wider">Data Backup & Safety</h3>
+                    <p class="text-[11px] text-gray-500">Apne sabhi students, fees aur test marks ka JSON backup save rakhein</p>
+                </div>
+                <div class="grid grid-cols-2 gap-2.5">
+                    <button id="exportBtn" class="py-2.5 px-3 bg-gray-100 hover:bg-gray-200 text-gray-800 text-xs font-semibold rounded-xl flex items-center justify-center gap-1.5 transition">
+                        <span>⬇️</span> Backup Save Karein
+                    </button>
+                    <label class="py-2.5 px-3 bg-gray-100 hover:bg-gray-200 text-gray-800 text-xs font-semibold rounded-xl flex items-center justify-center gap-1.5 cursor-pointer transition">
+                        <span>⬆️</span> Backup Restore
+                        <input type="file" id="importInput" accept=".json" class="hidden">
+                    </label>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Floating Action Button (Quick Add Student) -->
+    <button onclick="openStudentFormModal()" class="fixed bottom-5 right-5 bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-3.5 rounded-2xl shadow-lg shadow-indigo-600/30 flex items-center gap-2 font-semibold text-sm active:scale-95 transition z-30">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"/></svg>
+        <span>Naya Student</span>
+    </button>
+
+    </div> <!-- End #teacherAdminDashboard -->
+
+    <!-- ========================================================= -->
+    <!-- MODAL 0: APPROVE NEW STUDENT SELF-REGISTRATION            -->
+    <!-- ========================================================= -->
+    <div id="approveRegModal" class="fixed inset-0 bg-black/50 backdrop-blur-xs hidden items-end sm:items-center justify-center z-50 p-0 sm:p-4">
+        <div class="bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl p-5 shadow-2xl space-y-4">
+            <div class="flex items-center justify-between border-b border-gray-100 pb-3">
+                <div>
+                    <h3 class="text-base font-bold text-gray-900">✅ Student Registration Approve Karein</h3>
+                    <p class="text-[11px] text-gray-500">Fee aur Due Tarikh set karke batch mein jodein</p>
+                </div>
+                <button id="closeApproveRegModalBtn" class="p-1.5 text-gray-400 hover:text-gray-600 rounded-xl bg-gray-100">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+
+            <div id="approveRegDetailsBox" class="bg-blue-50/70 p-3.5 rounded-2xl border border-blue-100 text-xs space-y-1"></div>
+
+            <form id="approveRegForm" class="space-y-3">
+                <input type="hidden" id="approveRegDocId">
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-700 mb-1">Monthly Fee (₹) *</label>
+                        <input type="number" id="approveRegFee" required min="1" placeholder="500" 
+                            class="w-full px-3.5 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-700 mb-1">Fee Due Tarikh (1-31) *</label>
+                        <input type="number" id="approveRegDueDay" required min="1" max="31" value="5" 
+                            class="w-full px-3.5 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    </div>
+                </div>
+                <div class="flex gap-2.5 pt-2">
+                    <button type="button" id="rejectRegBtn" class="px-4 py-3 bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold text-xs rounded-xl">
+                        🗑️ Reject
+                    </button>
+                    <button type="submit" class="flex-1 py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm rounded-xl shadow-md">
+                        Approve & Add to Batch
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- MODAL 1: ADD / EDIT FULL STUDENT PROFILE                  -->
+    <!-- ========================================================= -->
+    <div id="studentModal" class="fixed inset-0 bg-black/50 backdrop-blur-xs hidden items-end sm:items-center justify-center z-50 p-0 sm:p-4">
+        <div class="bg-white w-full max-w-lg rounded-t-3xl sm:rounded-3xl p-5 shadow-2xl max-h-[90vh] overflow-y-auto space-y-4">
+            <div class="flex items-center justify-between border-b border-gray-100 pb-3 sticky top-0 bg-white z-10">
+                <h2 id="modalTitle" class="text-lg font-bold text-gray-800">Naya Student Profile Banayein</h2>
+                <button id="closeStudentModalBtn" class="p-2 text-gray-400 hover:text-gray-600 rounded-xl bg-gray-100">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+
+            <form id="studentForm" class="space-y-3.5">
+                <input type="hidden" id="editStudentProfileId">
+                
+                <!-- Basic Info -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-700 mb-1">Student Ka Poora Naam *</label>
+                        <input type="text" id="studentName" required placeholder="Jaise: Aarav Sharma" 
+                            class="w-full px-3.5 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-700 mb-1">Class *</label>
+                        <select id="studentClass" class="w-full px-3 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                            <option value="Class 6">Class 6</option>
+                            <option value="Class 7">Class 7</option>
+                            <option value="Class 8" selected>Class 8</option>
+                            <option value="Class 5">Class 5</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-700 mb-1">Subjects *</label>
+                        <input type="text" id="studentSubjects" required placeholder="Maths, Science" value="Maths & Science"
+                            class="w-full px-3.5 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-700 mb-1">Batch Time</label>
+                        <input type="text" id="studentBatchTime" placeholder="4:00 PM - 5:00 PM" 
+                            class="w-full px-3.5 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    </div>
+                </div>
+
+                <!-- Fee & Due Date -->
+                <div class="grid grid-cols-2 gap-3 bg-indigo-50/70 p-3 rounded-2xl border border-indigo-100">
+                    <div>
+                        <label class="block text-xs font-semibold text-indigo-900 mb-1">Monthly Fee (₹) *</label>
+                        <input type="number" id="studentFee" required min="1" placeholder="500" 
+                            class="w-full px-3.5 py-2 bg-white border border-indigo-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-indigo-900 mb-1">Fee Due Tarikh (1-31) *</label>
+                        <input type="number" id="studentDueDay" required min="1" max="31" value="5" 
+                            class="w-full px-3.5 py-2 bg-white border border-indigo-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    </div>
+                </div>
+
+                <!-- Parent & Contact Details -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-700 mb-1">Parent / Guardian Name *</label>
+                        <input type="text" id="parentName" required placeholder="Mr. Rajesh Sharma" 
+                            class="w-full px-3.5 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-700 mb-1">Parent WhatsApp No. (+91) *</label>
+                        <input type="tel" id="parentPhone" required placeholder="9876543210" 
+                            class="w-full px-3.5 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-700 mb-1">Student WhatsApp/Phone (Optional)</label>
+                        <input type="tel" id="studentPhone" placeholder="Optional" 
+                            class="w-full px-3.5 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-700 mb-1">Joining Date</label>
+                        <input type="date" id="joiningDate" 
+                            class="w-full px-3.5 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-700 mb-1">School Name</label>
+                        <input type="text" id="schoolName" placeholder="St. Xavier's / DPS" 
+                            class="w-full px-3.5 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-700 mb-1">Address / Mohalla</label>
+                        <input type="text" id="studentAddress" placeholder="Govind Nagar, Lakhimpur" 
+                            class="w-full px-3.5 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    </div>
+                </div>
+
+                <div class="pt-2 flex gap-2.5">
+                    <button type="button" id="cancelStudentBtn" class="flex-1 py-3 bg-gray-100 text-gray-700 font-semibold text-sm rounded-xl">Cancel</button>
+                    <button type="submit" class="flex-1 py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm rounded-xl shadow-md">Save Profile</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- MODAL 2: VIEW STUDENT FULL PROFILE & TEST HISTORY DRAWER  -->
+    <!-- ========================================================= -->
+    <div id="profileDetailModal" class="fixed inset-0 bg-black/50 backdrop-blur-xs hidden items-end sm:items-center justify-center z-50 p-0 sm:p-4">
+        <div class="bg-white w-full max-w-lg rounded-t-3xl sm:rounded-3xl p-5 shadow-2xl max-h-[90vh] overflow-y-auto space-y-4">
+            <div class="flex items-start justify-between border-b border-gray-100 pb-3 sticky top-0 bg-white z-10">
+                <div>
+                    <div class="flex items-center gap-2">
+                        <h2 id="viewProfName" class="text-lg font-bold text-gray-900">Student Name</h2>
+                        <span id="viewProfClass" class="px-2 py-0.5 bg-indigo-100 text-indigo-800 text-xs font-bold rounded-md">Class 8</span>
+                    </div>
+                    <p id="viewProfSubjectsBatch" class="text-xs text-gray-500 mt-0.5"></p>
+                </div>
+                <button id="closeProfileDetailBtn" class="p-2 text-gray-400 hover:text-gray-600 rounded-xl bg-gray-100">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+
+            <!-- Profile Details Grid -->
+            <div id="viewProfBody" class="space-y-3 text-xs"></div>
+
+            <!-- Student Test History Section -->
+            <div class="pt-2 border-t border-gray-100 space-y-2">
+                <h3 class="text-xs font-bold text-gray-700 uppercase tracking-wider">📊 Test Performance History</h3>
+                <div id="viewProfTestHistory" class="space-y-2"></div>
+            </div>
+
+            <div class="pt-2 flex gap-2.5">
+                <button id="viewProfEditBtn" class="flex-1 py-2.5 bg-indigo-50 text-indigo-700 font-bold text-xs rounded-xl border border-indigo-200">
+                    ✏️ Edit Profile
+                </button>
+                <button id="viewProfWhatsAppBtn" class="flex-1 py-2.5 bg-green-600 text-white font-bold text-xs rounded-xl shadow-xs">
+                    📲 Parent WhatsApp
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- MODAL 3: TEACHER SETTINGS (PERSONAL WHATSAPP NUMBER)      -->
+    <!-- ========================================================= -->
+    <div id="settingsModal" class="fixed inset-0 bg-black/50 backdrop-blur-xs hidden items-end sm:items-center justify-center z-50 p-0 sm:p-4">
+        <div class="bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl p-5 shadow-2xl space-y-4">
+            <div class="flex items-center justify-between border-b border-gray-100 pb-3">
+                <h3 class="text-base font-bold text-gray-800">⚙️ Teacher WhatsApp Settings</h3>
+                <button id="closeSettingsModalBtn" class="p-1.5 text-gray-400 hover:text-gray-600 rounded-xl bg-gray-100">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+
+            <form id="settingsForm" class="space-y-3.5">
+                <div>
+                    <label class="block text-xs font-semibold text-gray-700 mb-1">Aapka Naam (Teacher Name)</label>
+                    <input type="text" id="settingTeacherName" value="Arpit Verma" required
+                        class="w-full px-3.5 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-gray-700 mb-1">Aapka Apna WhatsApp Number (+91) *</label>
+                    <input type="tel" id="settingTeacherPhone" placeholder="Jaise: 9569980569" required
+                        class="w-full px-3.5 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-sm">
+                    <p class="text-[11px] text-gray-500 mt-1">Is number par aap ek click mein sabhi due fees ki list apne WhatsApp par bhej sakenge.</p>
+                </div>
+                <button type="submit" class="w-full py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm rounded-xl shadow-md">
+                    Save Settings
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- MODAL 4: CREATE / EDIT TEST MODAL                         -->
+    <!-- ========================================================= -->
+    <div id="testModal" class="fixed inset-0 bg-black/50 backdrop-blur-xs hidden items-end sm:items-center justify-center z-50 p-0 sm:p-4">
+        <div class="bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl p-5 shadow-2xl space-y-4">
+            <div class="flex items-center justify-between border-b border-gray-100 pb-3">
+                <h3 id="testModalTitle" class="text-base font-bold text-gray-800">📝 Naya Test Schedule Karein</h3>
+                <button id="closeTestModalBtn" class="p-1.5 text-gray-400 hover:text-gray-600 rounded-xl bg-gray-100">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+
+            <form id="testForm" class="space-y-3">
+                <input type="hidden" id="editTestId">
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-700 mb-1">Test Date *</label>
+                        <input type="date" id="testDateInput" required class="w-full px-3 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-700 mb-1">Test Timing</label>
+                        <input type="text" id="testTimeInput" placeholder="5:00 PM" value="5:00 PM" class="w-full px-3 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-sm">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-700 mb-1">Target Class *</label>
+                        <select id="testTargetClass" class="w-full px-3 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-sm">
+                            <option value="All">Sabhi Classes (6, 7, 8)</option>
+                            <option value="Class 6">Class 6</option>
+                            <option value="Class 7">Class 7</option>
+                            <option value="Class 8" selected>Class 8</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-700 mb-1">Total Marks *</label>
+                        <input type="number" id="testTotalMarks" required min="1" value="20" class="w-full px-3 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-sm">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-gray-700 mb-1">Subject *</label>
+                    <input type="text" id="testSubjectInput" required placeholder="Jaise: Mathematics" class="w-full px-3.5 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-sm">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-gray-700 mb-1">Chapter / Syllabus Topic *</label>
+                    <input type="text" id="testTopicInput" required placeholder="Jaise: Algebra & Linear Equations" class="w-full px-3.5 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-sm">
+                </div>
+
+                <button type="submit" class="w-full py-3 bg-purple-600 hover:bg-purple-700 text-white font-bold text-sm rounded-xl shadow-md">
+                    Save Test Schedule
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- MODAL 5: TEST WHATSAPP NOTIFICATION QUEUE (1-DAY ADVANCE) -->
+    <!-- ========================================================= -->
+    <div id="testNotifyModal" class="fixed inset-0 bg-black/50 backdrop-blur-xs hidden items-end sm:items-center justify-center z-50 p-0 sm:p-4">
+        <div class="bg-white w-full max-w-lg rounded-t-3xl sm:rounded-3xl p-5 shadow-2xl max-h-[88vh] overflow-y-auto space-y-4">
+            <div class="flex items-center justify-between border-b border-gray-100 pb-3 sticky top-0 bg-white z-10">
+                <div>
+                    <h3 class="text-base font-bold text-gray-900">📲 Parents ko Test Alert Bhejein</h3>
+                    <p id="notifyModalSubtitle" class="text-xs text-purple-700 font-medium"></p>
+                </div>
+                <button id="closeTestNotifyModalBtn" class="p-1.5 text-gray-400 hover:text-gray-600 rounded-xl bg-gray-100">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+
+            <div id="testNotifyStudentList" class="space-y-2.5"></div>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- MODAL 6: ENTER MARKS & SEND RESULT WHATSAPP               -->
+    <!-- ========================================================= -->
+    <div id="marksModal" class="fixed inset-0 bg-black/50 backdrop-blur-xs hidden items-end sm:items-center justify-center z-50 p-0 sm:p-4">
+        <div class="bg-white w-full max-w-lg rounded-t-3xl sm:rounded-3xl p-5 shadow-2xl max-h-[90vh] overflow-y-auto space-y-4">
+            <div class="flex items-center justify-between border-b border-gray-100 pb-3 sticky top-0 bg-white z-10">
+                <div>
+                    <h3 id="marksModalTitle" class="text-base font-bold text-gray-900">📊 Test Marks Update Karein</h3>
+                    <p id="marksModalSubtitle" class="text-xs text-gray-500"></p>
+                </div>
+                <button id="closeMarksModalBtn" class="p-1.5 text-gray-400 hover:text-gray-600 rounded-xl bg-gray-100">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+
+            <div id="marksEntryList" class="space-y-3"></div>
+
+            <div class="sticky bottom-0 bg-white pt-2 border-t border-gray-100">
+                <button id="saveAllMarksBtn" class="w-full py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm rounded-xl shadow-md">
+                    💾 Sabhi Marks Cloud Mein Save Karein
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- MODAL 7: MARK PAID MODAL (CASH / UPI SELECTION)           -->
+    <!-- ========================================================= -->
+    <div id="paymentModal" class="fixed inset-0 bg-black/50 backdrop-blur-xs hidden items-end sm:items-center justify-center z-50 p-0 sm:p-4">
+        <div class="bg-white w-full max-w-sm rounded-t-3xl sm:rounded-3xl p-5 shadow-2xl space-y-4">
+            <div class="flex items-center justify-between border-b border-gray-100 pb-3">
+                <h3 class="text-base font-bold text-gray-800">Fee Payment Jama Karein</h3>
+                <button id="closePaymentModalBtn" class="p-1.5 text-gray-400 hover:text-gray-600 rounded-xl bg-gray-100">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+            
+            <div class="bg-indigo-50 p-3 rounded-xl">
+                <p id="payModalStudentName" class="font-bold text-indigo-950 text-sm"></p>
+                <p id="payModalAmount" class="text-indigo-700 font-semibold text-xs mt-0.5"></p>
+            </div>
+
+            <div>
+                <label class="block text-xs font-semibold text-gray-700 mb-1">Kis Tarikh Ko Mili?</label>
+                <input type="date" id="paymentDateInput" class="w-full px-3.5 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-sm">
+            </div>
+
+            <div>
+                <label class="block text-xs font-semibold text-gray-700 mb-1.5">Payment Mode Chunein:</label>
+                <div class="grid grid-cols-2 gap-3">
+                    <button type="button" onclick="confirmPayment('Cash')" class="py-3 px-4 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm rounded-xl shadow-xs flex items-center justify-center gap-2 active:scale-95 transition">
+                        <span>💵</span> Cash
+                    </button>
+                    <button type="button" onclick="confirmPayment('UPI / Online')" class="py-3 px-4 bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm rounded-xl shadow-xs flex items-center justify-center gap-2 active:scale-95 transition">
+                        <span>📱</span> UPI / Online
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- MODAL 8: CUSTOM CONFIRMATION DIALOG                       -->
+    <!-- ========================================================= -->
+    <div id="confirmModal" class="fixed inset-0 bg-black/50 backdrop-blur-xs hidden items-center justify-center z-50 p-4">
+        <div class="bg-white w-full max-w-xs rounded-2xl p-5 shadow-2xl space-y-4 text-center">
+            <div class="w-12 h-12 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center mx-auto text-xl">⚠️</div>
+            <div>
+                <h3 id="confirmTitle" class="text-base font-bold text-gray-800">Confirm Karein</h3>
+                <p id="confirmMessage" class="text-xs text-gray-600 mt-1"></p>
+            </div>
+            <div class="flex gap-2.5 pt-1">
+                <button id="confirmCancelBtn" class="flex-1 py-2.5 bg-gray-100 text-gray-700 text-xs font-semibold rounded-xl">Nahi</button>
+                <button id="confirmOkBtn" class="flex-1 py-2.5 bg-rose-600 text-white text-xs font-semibold rounded-xl">Haan, Karein</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed top-24 left-1/2 -translate-x-1/2 bg-gray-900 text-white text-xs font-medium px-4 py-2.5 rounded-full shadow-lg opacity-0 pointer-events-none transition-opacity duration-300 z-50 whitespace-nowrap">
+        Saved!
+    </div>
+
+    <script type="module">
+        /**
+         * Arpit's Complete Tuition Fee, Student Profile & Test Management Web App
+         * Cloud Persistence via Firebase Authentication & Cloud Firestore
+         */
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { 
+            getAuth, 
+            signInAnonymously, 
+            signInWithCustomToken, 
+            GoogleAuthProvider, 
+            signInWithPopup, 
+            signOut, 
+            onAuthStateChanged 
+        } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { 
+            getFirestore, 
+            doc, 
+            setDoc, 
+            updateDoc, 
+            deleteDoc, 
+            onSnapshot, 
+            collection, 
+            writeBatch 
+        } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'arpit-tuition-manager';
+        const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : null;
+
+        let app = null;
+        let auth = null;
+        let db = null;
+        let currentUser = null;
+        let unsubscribers = [];
+
+        const MONTH_NAMES = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+        // Cloud-Synced Collections State
+        let studentProfiles = []; // Master student directory
+        let allFeeRecords = [];   // Monthly fee payment records
+        let scheduledTests = [];  // Scheduled tests & marks map
+        let publicRegistrations = []; // Public self-registrations awaiting approval
+        let teacherSettings = { teacherName: 'Arpit Verma', teacherPhone: '9569980569' };
+
+        // Check if opened in Public Student Self-Registration Mode (?register=true)
+        const urlParams = new URLSearchParams(window.location.search);
+        let isPublicRegMode = urlParams.get('register') === 'true';
+        let lastSubmittedPublicStudent = null;
+
+        // UI State
+        let activeTab = 'fees';
+        let selectedYear = new Date().getFullYear();
+        let selectedMonth = new Date().getMonth() + 1;
+        let feeFilter = 'all';
+        let feeSearchQuery = '';
+        let profileClassFilter = 'all';
+        let profileSearchQuery = '';
+        let activePaymentFeeId = null;
+        let activeNotifyTestId = null;
+        let activeMarksTestId = null;
+        let confirmCallback = null;
+
+        // DOM References
+        const syncDot = document.getElementById('syncDot');
+        const syncText = document.getElementById('syncText');
+        const googleSignInBtn = document.getElementById('googleSignInBtn');
+        const userProfileInfo = document.getElementById('userProfileInfo');
+
+        window.addEventListener('DOMContentLoaded', async () => {
+            applyPortalModeUI();
+            setupEventListeners();
+            renderApp();
+            await initFirebase();
+        });
+
+        function applyPortalModeUI() {
+            const publicPortal = document.getElementById('publicRegistrationPortal');
+            const teacherDash = document.getElementById('teacherAdminDashboard');
+            const exitPreviewBtn = document.getElementById('exitPublicPreviewBtn');
+
+            if (isPublicRegMode) {
+                publicPortal.classList.remove('hidden');
+                teacherDash.classList.add('hidden');
+                // Show back button only if teacher opened preview from dashboard (not direct ?register=true link)
+                if (urlParams.get('register') !== 'true') {
+                    exitPreviewBtn.classList.remove('hidden');
+                }
+            } else {
+                publicPortal.classList.add('hidden');
+                teacherDash.classList.remove('hidden');
+            }
+        }
+
+        function getRegistrationShareUrl() {
+            const baseUrl = window.location.href.split('?')[0];
+            return `${baseUrl}?register=true`;
+        }
+
+        async function initFirebase() {
+            if (!firebaseConfig) {
+                updateSyncBadge('offline', 'Offline Mode');
+                return;
+            }
+
+            try {
+                app = initializeApp(firebaseConfig);
+                auth = getAuth(app);
+                db = getFirestore(app);
+
+                onAuthStateChanged(auth, (user) => {
+                    currentUser = user;
+                    updateAuthUI(user);
+                    clearSubscriptions();
+                    if (user) {
+                        subscribeToAllData(user.uid);
+                    } else {
+                        studentProfiles = [];
+                        allFeeRecords = [];
+                        scheduledTests = [];
+                        renderApp();
+                    }
+                });
+
+                // Rule 3: Authenticate before any Firestore access
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    await signInWithCustomToken(auth, __initial_auth_token);
+                } else if (!auth.currentUser) {
+                    await signInAnonymously(auth);
+                }
+            } catch (err) {
+                console.error("Firebase init error:", err);
+                updateSyncBadge('error', 'Sync Error');
+            }
+        }
+
+        function clearSubscriptions() {
+            unsubscribers.forEach(unsub => unsub());
+            unsubscribers = [];
+        }
+
+        // Subscribe to all 4 user-scoped Firestore collections/docs (Rules 1 & 2 compliant)
+        function subscribeToAllData(userId) {
+            if (!db || !userId) return;
+            updateSyncBadge('syncing', 'Syncing...');
+
+            // 1. Teacher Settings Doc
+            const settingsRef = doc(db, 'artifacts', appId, 'users', userId, 'settings', 'profile');
+            unsubscribers.push(onSnapshot(settingsRef, (snap) => {
+                if (snap.exists()) {
+                    teacherSettings = { ...teacherSettings, ...snap.data() };
+                }
+                renderApp();
+            }, (err) => console.error("Settings sync error:", err)));
+
+            // 2. Master Student Profiles Collection
+            const profilesRef = collection(db, 'artifacts', appId, 'users', userId, 'student_profiles');
+            unsubscribers.push(onSnapshot(profilesRef, (snap) => {
+                const list = [];
+                snap.forEach(d => list.push({ id: d.id, ...d.data() }));
+                studentProfiles = list;
+                updateSyncBadge('synced', 'Cloud Synced');
+                renderApp();
+            }, (err) => console.error("Profiles sync error:", err)));
+
+            // 3. Monthly Fee Records Collection
+            const feesRef = collection(db, 'artifacts', appId, 'users', userId, 'fee_records');
+            unsubscribers.push(onSnapshot(feesRef, (snap) => {
+                const list = [];
+                snap.forEach(d => list.push({ id: d.id, ...d.data() }));
+                allFeeRecords = list;
+                updateSyncBadge('synced', 'Cloud Synced');
+                renderApp();
+            }, (err) => console.error("Fees sync error:", err)));
+
+            // 4. Tests & Marks Collection
+            const testsRef = collection(db, 'artifacts', appId, 'users', userId, 'tests');
+            unsubscribers.push(onSnapshot(testsRef, (snap) => {
+                const list = [];
+                snap.forEach(d => list.push({ id: d.id, ...d.data() }));
+                scheduledTests = list;
+                updateSyncBadge('synced', 'Cloud Synced');
+                renderApp();
+            }, (err) => console.error("Tests sync error:", err)));
+
+            // 5. Public Self-Registrations Collection (Rule 1 compliant public path)
+            const publicRegRef = collection(db, 'artifacts', appId, 'public', 'data', 'student_registrations');
+            unsubscribers.push(onSnapshot(publicRegRef, (snap) => {
+                const list = [];
+                snap.forEach(d => list.push({ id: d.id, ...d.data() }));
+                publicRegistrations = list.filter(r => r.status === 'new_registration');
+                renderApp();
+            }, (err) => console.error("Public registrations sync error:", err)));
+        }
+
+        function updateAuthUI(user) {
+            if (!user) {
+                updateSyncBadge('offline', 'Signed Out');
+                googleSignInBtn.classList.remove('hidden');
+                googleSignInBtn.classList.add('flex');
+                userProfileInfo.classList.add('hidden');
+                userProfileInfo.classList.remove('flex');
+                return;
+            }
+            updateSyncBadge('synced', 'Cloud Synced');
+            if (user.isAnonymous) {
+                googleSignInBtn.classList.remove('hidden');
+                googleSignInBtn.classList.add('flex');
+                userProfileInfo.classList.add('hidden');
+                userProfileInfo.classList.remove('flex');
+            } else {
+                googleSignInBtn.classList.add('hidden');
+                googleSignInBtn.classList.remove('flex');
+                userProfileInfo.classList.remove('hidden');
+                userProfileInfo.classList.add('flex');
+                const name = user.displayName || teacherSettings.teacherName || 'Arpit Verma';
+                document.getElementById('userDisplayName').textContent = name;
+                document.getElementById('userDisplayEmail').textContent = user.email || 'Cloud Account';
+                document.getElementById('userAvatarInitial').textContent = name.charAt(0).toUpperCase();
+            }
+        }
+
+        function updateSyncBadge(state, label) {
+            syncText.textContent = label;
+            syncDot.className = 'w-2 h-2 rounded-full';
+            if (state === 'synced') syncDot.classList.add('bg-emerald-400');
+            else if (state === 'syncing') syncDot.classList.add('bg-amber-400', 'animate-ping');
+            else syncDot.classList.add('bg-rose-400');
+        }
+
+        // Date & Helper Utilities
+        function getMonthKey(year, month) {
+            return `${year}-${String(month).padStart(2, '0')}`;
+        }
+
+        function formatMonthDisplay(year, month) {
+            return `${MONTH_NAMES[month - 1]} ${year}`;
+        }
+
+        function getTodayISO() {
+            const d = new Date();
+            return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+        }
+
+        function getTomorrowISO() {
+            const d = new Date();
+            d.setDate(d.getDate() + 1);
+            return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+        }
+
+        function formatPhoneForWA(rawPhone) {
+            let digits = (rawPhone || '').replace(/\D/g, '');
+            if (digits.length === 10) return '91' + digits;
+            return digits;
+        }
+
+        function getDueStatus(record, year, month) {
+            if (record.status === 'paid') return 'paid';
+            const now = new Date();
+            const curYear = now.getFullYear();
+            const curMonth = now.getMonth() + 1;
+            const curDay = now.getDate();
+
+            if (year < curYear || (year === curYear && month < curMonth)) return 'overdue';
+            if (year > curYear || (year === curYear && month > curMonth)) return 'upcoming';
+            if (record.dueDay < curDay) return 'overdue';
+            if (record.dueDay === curDay) return 'due_today';
+            return 'upcoming';
+        }
+
+        // =================================================================
+        // MASTER RENDER FUNCTION
+        // =================================================================
+        function renderApp() {
+            document.getElementById('currentMonthLabel').textContent = formatMonthDisplay(selectedYear, selectedMonth);
+            document.getElementById('tabStudentCount').textContent = studentProfiles.length;
+
+            // Render New Student Self-Registrations Approval Queue
+            renderNewRegistrationsQueue();
+
+            // Check 1-Day Advance Test Alert (Tests scheduled for Tomorrow or Today)
+            renderUpcomingTestAlert();
+
+            // Render active tab view
+            renderFeesTab();
+            renderProfilesTab();
+            renderTestsTab();
+        }
+
+        function renderNewRegistrationsQueue() {
+            const banner = document.getElementById('newRegistrationsBanner');
+            const listEl = document.getElementById('newRegistrationsQueueList');
+            const countBadge = document.getElementById('newRegCountBadge');
+
+            if (!publicRegistrations || publicRegistrations.length === 0) {
+                banner.classList.add('hidden');
+                return;
+            }
+
+            banner.classList.remove('hidden');
+            countBadge.textContent = publicRegistrations.length;
+
+            const sorted = [...publicRegistrations].sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+            listEl.innerHTML = sorted.map(reg => `
+                <div class="bg-white p-3 rounded-xl border border-blue-200 flex items-center justify-between gap-2 shadow-2xs">
+                    <div class="min-w-0">
+                        <div class="flex items-center gap-1.5 flex-wrap">
+                            <p class="font-bold text-gray-900 text-xs truncate">${escapeHtml(reg.name)}</p>
+                            <span class="px-2 py-0.5 bg-indigo-50 text-indigo-700 text-[10px] font-bold rounded-md">${escapeHtml(reg.studentClass)}</span>
+                        </div>
+                        <p class="text-[11px] text-gray-500 truncate mt-0.5">
+                            Parent: ${escapeHtml(reg.parentName || '-')} (${escapeHtml(reg.parentPhone || '-')}) • ${escapeHtml(reg.schoolName || '')}
+                        </p>
+                    </div>
+                    <button onclick="openApproveRegModal('${reg.id}')" class="px-3 py-2 bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold rounded-xl shrink-0 shadow-2xs">
+                        Review & Approve
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        // 1-Day Advance Test Alert Banner
+        function renderUpcomingTestAlert() {
+            const tomorrowStr = getTomorrowISO();
+            const todayStr = getTodayISO();
+
+            // Prioritize tests happening tomorrow (1-day advance notification), fallback to today
+            let targetTest = scheduledTests.find(t => t.testDate === tomorrowStr);
+            let isTomorrow = true;
+
+            if (!targetTest) {
+                targetTest = scheduledTests.find(t => t.testDate === todayStr);
+                isTomorrow = false;
+            }
+
+            const banner = document.getElementById('tomorrowTestBanner');
+            const alertDot = document.getElementById('testAlertDot');
+
+            if (targetTest) {
+                banner.classList.remove('hidden');
+                alertDot.classList.remove('hidden');
+                document.getElementById('tomorrowTestTitle').textContent = isTomorrow 
+                    ? `Kal Test Hai! (1-Day Advance Alert)` 
+                    : `Aaj Test Hai!`;
+                document.getElementById('tomorrowTestBadge').textContent = isTomorrow ? 'Tomorrow' : 'Today';
+                document.getElementById('tomorrowTestDetails').textContent = 
+                    `${targetTest.targetClass} • ${targetTest.subject} (${targetTest.topic}) • Time: ${targetTest.testTime || '5:00 PM'} • Max Marks: ${targetTest.totalMarks}`;
+                
+                document.getElementById('openTestNotifyQueueBtn').onclick = () => openTestNotifyModal(targetTest.id);
+            } else {
+                banner.classList.add('hidden');
+                alertDot.classList.add('hidden');
+            }
+        }
+
+        // =================================================================
+        // TAB 1: FEES & SELF WHATSAPP REMINDER
+        // =================================================================
+        function renderFeesTab() {
+            const key = getMonthKey(selectedYear, selectedMonth);
+            const monthRecords = allFeeRecords.filter(r => r.monthKey === key);
+
+            // Check if there are student profiles that don't yet have a fee record for this month
+            const missingProfiles = studentProfiles.filter(prof => 
+                !monthRecords.some(rec => rec.studentProfileId === prof.id || rec.name.toLowerCase() === prof.name.toLowerCase())
+            );
+
+            const syncBanner = document.getElementById('syncMonthStudentsBanner');
+            if (missingProfiles.length > 0) {
+                syncBanner.classList.remove('hidden');
+                document.getElementById('syncBannerText').textContent = 
+                    `${formatMonthDisplay(selectedYear, selectedMonth)} ke liye ${missingProfiles.length} student(s) ki fee entry abhi add nahi hui hai.`;
+            } else {
+                syncBanner.classList.add('hidden');
+            }
+
+            // Stats calculation
+            let totalExpected = 0, totalCollected = 0, cashCollected = 0, upiCollected = 0, totalPending = 0;
+            let dueOrOverdueList = [], pendingCount = 0, paidCount = 0;
+
+            monthRecords.forEach(s => {
+                const feeNum = Number(s.fee) || 0;
+                totalExpected += feeNum;
+                if (s.status === 'paid') {
+                    totalCollected += feeNum;
+                    paidCount++;
+                    if (s.paymentMode && s.paymentMode.toLowerCase().includes('upi')) upiCollected += feeNum;
+                    else cashCollected += feeNum;
+                } else {
+                    totalPending += feeNum;
+                    pendingCount++;
+                    const dStatus = getDueStatus(s, selectedYear, selectedMonth);
+                    if (dStatus === 'overdue' || dStatus === 'due_today') dueOrOverdueList.push(s);
+                }
+            });
+
+            document.getElementById('statTotalStudents').textContent = monthRecords.length;
+            document.getElementById('statTotalExpected').textContent = `₹${totalExpected.toLocaleString('en-IN')}`;
+            document.getElementById('statCollected').textContent = `₹${totalCollected.toLocaleString('en-IN')}`;
+            document.getElementById('statCollectedBreakdown').textContent = `Cash: ₹${cashCollected.toLocaleString('en-IN')} • UPI: ₹${upiCollected.toLocaleString('en-IN')}`;
+            document.getElementById('statPending').textContent = `₹${totalPending.toLocaleString('en-IN')}`;
+            document.getElementById('statPendingCount').textContent = pendingCount;
+            document.getElementById('statDueCount').textContent = dueOrOverdueList.length;
+
+            document.getElementById('countAll').textContent = monthRecords.length;
+            document.getElementById('countDue').textContent = dueOrOverdueList.length;
+            document.getElementById('countPending').textContent = pendingCount;
+            document.getElementById('countPaid').textContent = paidCount;
+
+            // Due Alert Banner & Self WhatsApp Button
+            const dueAlertBanner = document.getElementById('dueAlertBanner');
+            if (dueOrOverdueList.length > 0) {
+                const names = dueOrOverdueList.map(s => `${s.name} (₹${s.fee})`).join(', ');
+                document.getElementById('dueAlertText').textContent = `${dueOrOverdueList.length} baccho ki fees due/overdue hai: ${names}`;
+                dueAlertBanner.classList.remove('hidden');
+            } else {
+                dueAlertBanner.classList.add('hidden');
+            }
+
+            // Filter & Sort Fee List
+            const filtered = monthRecords.filter(s => {
+                const q = feeSearchQuery.toLowerCase();
+                const matchQ = s.name.toLowerCase().includes(q) || s.studentClass.toLowerCase().includes(q);
+                if (!matchQ) return false;
+                const dStatus = getDueStatus(s, selectedYear, selectedMonth);
+                if (feeFilter === 'paid') return s.status === 'paid';
+                if (feeFilter === 'pending') return s.status !== 'paid';
+                if (feeFilter === 'due') return dStatus === 'overdue' || dStatus === 'due_today';
+                return true;
+            });
+
+            filtered.sort((a, b) => {
+                const prio = { 'overdue': 1, 'due_today': 2, 'upcoming': 3, 'paid': 4 };
+                const pA = prio[getDueStatus(a, selectedYear, selectedMonth)];
+                const pB = prio[getDueStatus(b, selectedYear, selectedMonth)];
+                return pA !== pB ? pA - pB : a.dueDay - b.dueDay;
+            });
+
+            const container = document.getElementById('feeListContainer');
+            container.innerHTML = '';
+
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="bg-white rounded-2xl p-8 text-center border border-gray-100">
+                        <p class="text-3xl mb-2">💰</p>
+                        <p class="text-sm font-semibold text-gray-700">Is filter mein koi fee record nahi hai</p>
+                        <p class="text-xs text-gray-400 mt-1">Naya student profile banayein ya upar se mahine ki list generate karein</p>
+                    </div>
+                `;
+                return;
+            }
+
+            const monthShort = MONTH_NAMES[selectedMonth - 1];
+            filtered.forEach(record => {
+                const dStatus = getDueStatus(record, selectedYear, selectedMonth);
+                // Link to master profile if available
+                const linkedProfile = studentProfiles.find(p => p.id === record.studentProfileId || p.name.toLowerCase() === record.name.toLowerCase());
+                const parentPhone = linkedProfile?.parentPhone || record.phone || '';
+
+                let badgeHtml = '';
+                let cardBorder = 'border-gray-100';
+                if (dStatus === 'paid') {
+                    badgeHtml = `<span class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-emerald-100 text-emerald-800">✅ Paid</span>`;
+                    cardBorder = 'border-emerald-200/80';
+                } else if (dStatus === 'overdue') {
+                    badgeHtml = `<span class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-rose-100 text-rose-700">🚨 Overdue (${record.dueDay} ${monthShort})</span>`;
+                    cardBorder = 'border-rose-300';
+                } else if (dStatus === 'due_today') {
+                    badgeHtml = `<span class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-amber-100 text-amber-800">🔔 Aaj Due (${record.dueDay} ${monthShort})</span>`;
+                    cardBorder = 'border-amber-300';
+                } else {
+                    badgeHtml = `<span class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-gray-100 text-gray-600">⏳ Due: ${record.dueDay} ${monthShort}</span>`;
+                }
+
+                const paidStrip = record.status === 'paid' ? `
+                    <div class="mt-2 pt-2 border-t border-gray-100 flex items-center justify-between text-xs text-emerald-700 bg-emerald-50/70 px-2.5 py-1.5 rounded-lg">
+                        <span>Jama Tarikh: <strong>${formatDisplayDate(record.paidDate)}</strong></span>
+                        <span class="font-semibold">${record.paymentMode || 'Cash'}</span>
+                    </div>
+                ` : '';
+
+                const primaryBtn = record.status === 'paid'
+                    ? `<button onclick="undoPayment('${record.id}')" class="flex-1 py-2.5 px-3 bg-gray-100 hover:bg-gray-200 text-gray-700 text-xs font-semibold rounded-xl">↩️ Undo Pending</button>`
+                    : `<button onclick="openPaymentModal('${record.id}')" class="flex-1 py-2.5 px-3 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl shadow-xs">✓ Mark Paid</button>`;
+
+                const waBtn = record.status !== 'paid'
+                    ? `<button onclick="sendParentFeeWhatsApp('${record.id}')" class="py-2.5 px-3 bg-green-50 hover:bg-green-100 text-green-700 border border-green-200 text-xs font-bold rounded-xl flex items-center gap-1"><span>📲</span> Parent ko WhatsApp</button>`
+                    : '';
+
+                const profileClickAttr = linkedProfile ? `onclick="openProfileDetailModal('${linkedProfile.id}')"` : '';
+
+                const card = document.createElement('div');
+                card.className = `bg-white p-4 rounded-2xl shadow-xs border ${cardBorder} space-y-2.5`;
+                card.innerHTML = `
+                    <div class="flex items-start justify-between gap-2">
+                        <div ${profileClickAttr} class="${linkedProfile ? 'cursor-pointer group' : ''}">
+                            <div class="flex items-center gap-2 flex-wrap">
+                                <h3 class="font-bold text-gray-900 text-base group-hover:text-indigo-600 transition">${escapeHtml(record.name)}</h3>
+                                <span class="px-2 py-0.5 bg-indigo-50 text-indigo-700 text-[11px] font-semibold rounded-md">${escapeHtml(record.studentClass)}</span>
+                            </div>
+                            <p class="text-xs text-gray-500 mt-0.5">${linkedProfile ? `Parent: ${escapeHtml(linkedProfile.parentName || '')} • ` : ''}Fee: <strong class="text-gray-800">₹${Number(record.fee).toLocaleString('en-IN')}</strong></p>
+                        </div>
+                        <div class="flex flex-col items-end gap-1">
+                            ${badgeHtml}
+                            <button onclick="deleteFeeRecord('${record.id}')" class="p-1 text-gray-400 hover:text-rose-600" title="Remove from this month">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                            </button>
+                        </div>
+                    </div>
+                    ${paidStrip}
+                    <div class="flex items-center gap-2">
+                        ${primaryBtn}
+                        ${waBtn}
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        // =================================================================
+        // TAB 2: DETAILED STUDENT PROFILES
+        // =================================================================
+        function renderProfilesTab() {
+            const container = document.getElementById('studentProfilesList');
+            const filtered = studentProfiles.filter(p => {
+                if (profileClassFilter !== 'all' && p.studentClass !== profileClassFilter) return false;
+                const q = profileSearchQuery.toLowerCase();
+                return p.name.toLowerCase().includes(q) ||
+                       (p.parentName && p.parentName.toLowerCase().includes(q)) ||
+                       (p.schoolName && p.schoolName.toLowerCase().includes(q)) ||
+                       (p.batchTime && p.batchTime.toLowerCase().includes(q));
+            });
+
+            container.innerHTML = '';
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="bg-white rounded-2xl p-8 text-center border border-gray-100">
+                        <p class="text-3xl mb-2">👨‍🎓</p>
+                        <p class="text-sm font-semibold text-gray-700">Koi student profile nahi mila</p>
+                        <p class="text-xs text-gray-400 mt-1">"+ Naya Student" par click karke bacche ki puri detail add karein</p>
+                    </div>
+                `;
+                return;
+            }
+
+            filtered.forEach(prof => {
+                // Count tests attended by this student
+                const testsGiven = scheduledTests.filter(t => t.marks && t.marks[prof.id] !== undefined && t.marks[prof.id] !== '').length;
+
+                const card = document.createElement('div');
+                card.className = 'bg-white p-4 rounded-2xl shadow-xs border border-gray-100 hover:border-indigo-300 transition space-y-2.5';
+                card.innerHTML = `
+                    <div onclick="openProfileDetailModal('${prof.id}')" class="cursor-pointer flex items-start justify-between gap-2">
+                        <div>
+                            <div class="flex items-center gap-2 flex-wrap">
+                                <h3 class="font-bold text-gray-900 text-base">${escapeHtml(prof.name)}</h3>
+                                <span class="px-2 py-0.5 bg-indigo-50 text-indigo-700 text-[11px] font-bold rounded-md">${escapeHtml(prof.studentClass)}</span>
+                            </div>
+                            <p class="text-xs text-gray-600 mt-1">👨‍👩‍👦 Parent: <strong>${escapeHtml(prof.parentName || 'N/A')}</strong> (${escapeHtml(prof.parentPhone || 'No Phone')})</p>
+                            <p class="text-xs text-gray-500 mt-0.5">📘 ${escapeHtml(prof.subjects || 'All Subjects')} ${prof.batchTime ? `• ⏰ ${escapeHtml(prof.batchTime)}` : ''}</p>
+                        </div>
+                        <div class="text-right shrink-0">
+                            <p class="text-sm font-bold text-indigo-700">₹${prof.fee}/mo</p>
+                            <p class="text-[11px] text-gray-400">Due: ${prof.dueDay}th</p>
+                            <span class="inline-block mt-1 px-2 py-0.5 bg-purple-50 text-purple-700 text-[10px] font-semibold rounded-md">${testsGiven} Tests</span>
+                        </div>
+                    </div>
+                    <div class="pt-2 border-t border-gray-100 flex items-center gap-2">
+                        <button onclick="openProfileDetailModal('${prof.id}')" class="flex-1 py-2 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-bold rounded-xl">
+                            👁️ Full Profile & Marks
+                        </button>
+                        <button onclick="openStudentFormModal('${prof.id}')" class="py-2 px-3 bg-gray-100 hover:bg-gray-200 text-gray-700 text-xs font-semibold rounded-xl">
+                            ✏️ Edit
+                        </button>
+                        <button onclick="deleteStudentProfile('${prof.id}')" class="py-2 px-2.5 bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-semibold rounded-xl">
+                            🗑️
+                        </button>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        // =================================================================
+        // TAB 3: TESTS & MARKS MANAGEMENT
+        // =================================================================
+        function renderTestsTab() {
+            const container = document.getElementById('testsListContainer');
+            const sortedTests = [...scheduledTests].sort((a, b) => (b.testDate || '').localeCompare(a.testDate || ''));
+
+            container.innerHTML = '';
+            if (sortedTests.length === 0) {
+                container.innerHTML = `
+                    <div class="bg-white rounded-2xl p-8 text-center border border-gray-100">
+                        <p class="text-3xl mb-2">📝</p>
+                        <p class="text-sm font-semibold text-gray-700">Abhi koi test schedule nahi hai</p>
+                        <p class="text-xs text-gray-400 mt-1">Upar "+ Naya Test" dabayein—1 din pehle WhatsApp alert bhi milega</p>
+                    </div>
+                `;
+                return;
+            }
+
+            const tomorrowStr = getTomorrowISO();
+            const todayStr = getTodayISO();
+
+            sortedTests.forEach(test => {
+                let statusPill = '';
+                let cardBorder = 'border-gray-100';
+                if (test.testDate === tomorrowStr) {
+                    statusPill = `<span class="px-2.5 py-0.5 bg-purple-100 text-purple-800 text-[11px] font-bold rounded-full">🔔 Kal Test Hai (Tomorrow)</span>`;
+                    cardBorder = 'border-purple-300';
+                } else if (test.testDate === todayStr) {
+                    statusPill = `<span class="px-2.5 py-0.5 bg-amber-100 text-amber-800 text-[11px] font-bold rounded-full">🔥 Aaj Test Hai</span>`;
+                    cardBorder = 'border-amber-300';
+                } else if (test.testDate > todayStr) {
+                    statusPill = `<span class="px-2.5 py-0.5 bg-blue-50 text-blue-700 text-[11px] font-semibold rounded-full">📅 Upcoming</span>`;
+                } else {
+                    statusPill = `<span class="px-2.5 py-0.5 bg-emerald-50 text-emerald-700 text-[11px] font-semibold rounded-full">✅ Completed</span>`;
+                }
+
+                // Count eligible students and graded count
+                const eligibleStudents = studentProfiles.filter(p => test.targetClass === 'All' || p.studentClass === test.targetClass);
+                const marksMap = test.marks || {};
+                const gradedCount = eligibleStudents.filter(p => marksMap[p.id] !== undefined && marksMap[p.id] !== '').length;
+
+                const card = document.createElement('div');
+                card.className = `bg-white p-4 rounded-2xl shadow-xs border ${cardBorder} space-y-3`;
+                card.innerHTML = `
+                    <div class="flex items-start justify-between gap-2">
+                        <div>
+                            <div class="flex items-center gap-2 flex-wrap">
+                                <span class="px-2 py-0.5 bg-indigo-50 text-indigo-700 text-[11px] font-bold rounded-md">${escapeHtml(test.targetClass)}</span>
+                                ${statusPill}
+                            </div>
+                            <h3 class="font-bold text-gray-900 text-base mt-1">${escapeHtml(test.subject)} — ${escapeHtml(test.topic)}</h3>
+                            <p class="text-xs text-gray-500 mt-0.5">
+                                📅 <strong>${formatDisplayDate(test.testDate)}</strong> (${escapeHtml(test.testTime || '5:00 PM')}) • Max Marks: <strong>${test.totalMarks}</strong>
+                            </p>
+                        </div>
+                        <button onclick="deleteTest('${test.id}')" class="p-1.5 text-gray-400 hover:text-rose-600 rounded-lg">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                        </button>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-2">
+                        <button onclick="openTestNotifyModal('${test.id}')" class="py-2.5 px-3 bg-green-50 hover:bg-green-100 text-green-800 border border-green-200 text-xs font-bold rounded-xl flex items-center justify-center gap-1.5">
+                            <span>📲</span> Parent Alert Bhejein
+                        </button>
+                        <button onclick="openMarksModal('${test.id}')" class="py-2.5 px-3 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold rounded-xl flex items-center justify-center gap-1.5 shadow-xs">
+                            <span>📊</span> Marks Update (${gradedCount}/${eligibleStudents.length})
+                        </button>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        // =================================================================
+        // EVENT LISTENERS & INTERACTIONS
+        // =================================================================
+        function setupEventListeners() {
+            // Public Self-Registration Form Submission
+            document.getElementById('publicStudentRegForm').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                if (!db || !currentUser) {
+                    showToast('⚠️ Connection taiyar ho rahi hai, 2 second baad phir dabayein');
+                    return;
+                }
+
+                const btn = document.getElementById('pubSubmitBtn');
+                btn.disabled = true;
+                btn.textContent = 'Submitting...';
+
+                const regId = 'reg_' + Date.now() + '_' + Math.random().toString(36).substr(2, 4);
+                const regPayload = {
+                    name: document.getElementById('pubStudentName').value.trim(),
+                    studentClass: document.getElementById('pubStudentClass').value,
+                    batchTime: document.getElementById('pubBatchTime').value.trim(),
+                    subjects: document.getElementById('pubSubjects').value.trim(),
+                    parentName: document.getElementById('pubParentName').value.trim(),
+                    parentPhone: document.getElementById('pubParentPhone').value.trim(),
+                    schoolName: document.getElementById('pubSchoolName').value.trim(),
+                    address: document.getElementById('pubAddress').value.trim(),
+                    status: 'new_registration',
+                    createdAt: Date.now()
+                };
+
+                try {
+                    const ref = doc(db, 'artifacts', appId, 'public', 'data', 'student_registrations', regId);
+                    await setDoc(ref, regPayload);
+                    lastSubmittedPublicStudent = regPayload;
+
+                    document.getElementById('publicRegFormCard').classList.add('hidden');
+                    document.getElementById('publicRegSuccessCard').classList.remove('hidden');
+                    document.getElementById('pubSummaryBox').innerHTML = `
+                        <p><strong>Student:</strong> ${escapeHtml(regPayload.name)} (${escapeHtml(regPayload.studentClass)})</p>
+                        <p><strong>Subjects:</strong> ${escapeHtml(regPayload.subjects)}</p>
+                        <p><strong>Parent:</strong> ${escapeHtml(regPayload.parentName)} (${escapeHtml(regPayload.parentPhone)})</p>
+                        <p><strong>School:</strong> ${escapeHtml(regPayload.schoolName)}</p>
+                    `;
+                } catch (err) {
+                    console.error("Registration submit error:", err);
+                    showToast('❌ Registration submit karne mein error aaya');
+                } finally {
+                    btn.disabled = false;
+                    btn.textContent = '✅ Registration Submit Karein';
+                }
+            });
+
+            document.getElementById('pubNotifyTeacherWABtn').addEventListener('click', () => {
+                if (!lastSubmittedPublicStudent) return;
+                const s = lastSubmittedPublicStudent;
+                const teacherWA = formatPhoneForWA(teacherSettings.teacherPhone || '9569980569');
+                const msg = `Namaste *Arpit Sir*! 🙏\nMaine aapki Tuition Website par apna registration kar diya hai:\n\n👨‍🎓 *Student:* ${s.name} (${s.studentClass})\n📘 *Subjects:* ${s.subjects}\n⏰ *Batch Time:* ${s.batchTime || 'Any'}\n👨‍👩‍👦 *Parent:* ${s.parentName} (${s.parentPhone})\n🏫 *School:* ${s.schoolName}\n\nKripya mera registration approve kar dein. Dhanyavaad!`;
+                window.open(`https://wa.me/${teacherWA}?text=${encodeURIComponent(msg)}`, '_blank');
+            });
+
+            document.getElementById('pubRegisterAnotherBtn').addEventListener('click', () => {
+                document.getElementById('publicStudentRegForm').reset();
+                document.getElementById('publicRegSuccessCard').classList.add('hidden');
+                document.getElementById('publicRegFormCard').classList.remove('hidden');
+            });
+
+            // Teacher Share / Copy / Preview Student Registration Link Controls
+            document.getElementById('copyRegLinkBtn').addEventListener('click', () => {
+                const shareUrl = getRegistrationShareUrl();
+                const tempInput = document.createElement('input');
+                tempInput.value = shareUrl;
+                document.body.appendChild(tempInput);
+                tempInput.select();
+                document.execCommand('copy');
+                document.body.removeChild(tempInput);
+                showToast('🔗 Student Registration Link Copy Ho Gaya!');
+            });
+
+            document.getElementById('shareRegWhatsAppBtn').addEventListener('click', () => {
+                const shareUrl = getRegistrationShareUrl();
+                const msg = `Namaste! 🙏\n*Arpit's Tuition Classes* mein naye session ke liye apna registration karne ke liye niche diye gaye link par click karein aur apni details bharein:\n\n🔗 ${shareUrl}\n\n- *${teacherSettings.teacherName || 'Arpit Verma'}*`;
+                window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
+            });
+
+            document.getElementById('previewPublicFormBtn').addEventListener('click', () => {
+                isPublicRegMode = true;
+                applyPortalModeUI();
+            });
+
+            document.getElementById('exitPublicPreviewBtn').addEventListener('click', () => {
+                isPublicRegMode = false;
+                applyPortalModeUI();
+            });
+
+            // Approve Registration Modal Handlers
+            document.getElementById('closeApproveRegModalBtn').addEventListener('click', () => {
+                document.getElementById('approveRegModal').classList.add('hidden');
+                document.getElementById('approveRegModal').classList.remove('flex');
+            });
+
+            document.getElementById('rejectRegBtn').addEventListener('click', () => {
+                const regId = document.getElementById('approveRegDocId').value;
+                if (!regId || !db) return;
+                showConfirm('Registration Reject Karein?', 'Kya aap is registration request ko delete karna chahte hain?', async () => {
+                    await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'student_registrations', regId));
+                    document.getElementById('approveRegModal').classList.add('hidden');
+                    document.getElementById('approveRegModal').classList.remove('flex');
+                    showToast('🗑️ Registration request hata di gayi');
+                });
+            });
+
+            document.getElementById('approveRegForm').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                if (!currentUser || !db) return;
+                const regId = document.getElementById('approveRegDocId').value;
+                const reg = publicRegistrations.find(r => r.id === regId);
+                if (!reg) return;
+
+                const monthlyFee = Number(document.getElementById('approveRegFee').value);
+                const dueDay = Math.min(31, Math.max(1, Number(document.getElementById('approveRegDueDay').value)));
+
+                try {
+                    updateSyncBadge('syncing', 'Approving...');
+                    const newProfId = 'prof_' + Date.now() + '_' + Math.random().toString(36).substr(2, 4);
+                    const profileData = {
+                        name: reg.name,
+                        studentClass: reg.studentClass,
+                        subjects: reg.subjects || 'Maths & Science',
+                        batchTime: reg.batchTime || '',
+                        fee: monthlyFee,
+                        dueDay: dueDay,
+                        parentName: reg.parentName || '',
+                        parentPhone: reg.parentPhone || '',
+                        studentPhone: '',
+                        joiningDate: getTodayISO(),
+                        schoolName: reg.schoolName || '',
+                        address: reg.address || '',
+                        createdAt: Date.now()
+                    };
+
+                    // 1. Add to Teacher's Master Student Profiles
+                    await setDoc(doc(db, 'artifacts', appId, 'users', currentUser.uid, 'student_profiles', newProfId), profileData);
+
+                    // 2. Add to Current Month's Fee Tracker
+                    const curKey = getMonthKey(selectedYear, selectedMonth);
+                    const newFeeId = 'fee_' + Date.now() + '_' + Math.random().toString(36).substr(2, 4);
+                    await setDoc(doc(db, 'artifacts', appId, 'users', currentUser.uid, 'fee_records', newFeeId), {
+                        studentProfileId: newProfId,
+                        monthKey: curKey,
+                        name: profileData.name,
+                        studentClass: profileData.studentClass,
+                        fee: profileData.fee,
+                        dueDay: profileData.dueDay,
+                        phone: profileData.parentPhone,
+                        status: 'pending',
+                        paidDate: '',
+                        paymentMode: '',
+                        createdAt: Date.now()
+                    });
+
+                    // 3. Remove from pending public registration queue
+                    await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'student_registrations', regId));
+
+                    document.getElementById('approveRegModal').classList.add('hidden');
+                    document.getElementById('approveRegModal').classList.remove('flex');
+                    showToast(`✅ ${reg.name} batch aur fee list mein add ho gaye!`);
+                } catch (err) {
+                    console.error("Approve error:", err);
+                    showToast('❌ Approve karne mein error aaya');
+                }
+            });
+
+            // Main Tab Switching
+            document.querySelectorAll('.main-tab-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    activeTab = btn.dataset.tab;
+                    document.querySelectorAll('.main-tab-btn').forEach(b => {
+                        b.classList.remove('bg-white', 'text-indigo-700', 'font-bold', 'shadow-xs');
+                        b.classList.add('text-indigo-100', 'font-semibold');
+                    });
+                    btn.classList.add('bg-white', 'text-indigo-700', 'font-bold', 'shadow-xs');
+                    btn.classList.remove('text-indigo-100', 'font-semibold');
+
+                    document.getElementById('tabViewFees').classList.toggle('hidden', activeTab !== 'fees');
+                    document.getElementById('tabViewStudents').classList.toggle('hidden', activeTab !== 'students');
+                    document.getElementById('tabViewTests').classList.toggle('hidden', activeTab !== 'tests');
+                });
+            });
+
+            // Google Sign-In & Sign-Out
+            googleSignInBtn.addEventListener('click', async () => {
+                if (!auth) return;
+                try {
+                    await signInWithPopup(auth, new GoogleAuthProvider());
+                    showToast('✅ Google Account se login ho gaya!');
+                } catch (err) {
+                    showToast('⚠️ Google Sign-In cancel ya fail hua');
+                }
+            });
+
+            document.getElementById('signOutBtn').addEventListener('click', () => {
+                showConfirm('Sign Out Karein?', 'Kya aap Google account se sign out karna chahte hain?', async () => {
+                    await signOut(auth);
+                    await signInAnonymously(auth);
+                    showToast('Signed out');
+                });
+            });
+
+            // Month Navigation
+            document.getElementById('prevMonthBtn').addEventListener('click', () => {
+                selectedMonth--;
+                if (selectedMonth < 1) { selectedMonth = 12; selectedYear--; }
+                renderApp();
+            });
+            document.getElementById('nextMonthBtn').addEventListener('click', () => {
+                selectedMonth++;
+                if (selectedMonth > 12) { selectedMonth = 1; selectedYear++; }
+                renderApp();
+            });
+
+            // Generate Fee Records for Current Month from Master Profiles
+            document.getElementById('generateMonthFeesBtn').addEventListener('click', async () => {
+                if (!currentUser || !db) return;
+                const key = getMonthKey(selectedYear, selectedMonth);
+                const monthRecords = allFeeRecords.filter(r => r.monthKey === key);
+                const missing = studentProfiles.filter(prof => 
+                    !monthRecords.some(rec => rec.studentProfileId === prof.id || rec.name.toLowerCase() === prof.name.toLowerCase())
+                );
+                if (missing.length === 0) return;
+
+                try {
+                    updateSyncBadge('syncing', 'Generating...');
+                    const batch = writeBatch(db);
+                    missing.forEach((prof, idx) => {
+                        const feeId = `fee_${Date.now()}_${idx}_${Math.random().toString(36).substr(2, 4)}`;
+                        const ref = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'fee_records', feeId);
+                        batch.set(ref, {
+                            studentProfileId: prof.id,
+                            monthKey: key,
+                            name: prof.name,
+                            studentClass: prof.studentClass,
+                            fee: Number(prof.fee),
+                            dueDay: Number(prof.dueDay),
+                            phone: prof.parentPhone || '',
+                            status: 'pending',
+                            paidDate: '',
+                            paymentMode: '',
+                            createdAt: Date.now()
+                        });
+                    });
+                    await batch.commit();
+                    showToast(`✅ ${missing.length} students ki fee entry ban gayi!`);
+                } catch (err) {
+                    showToast('❌ Error generating fee entries');
+                }
+            });
+
+            // Self WhatsApp Reminder Button (Teacher's own WhatsApp)
+            document.getElementById('sendSelfWhatsAppBtn').addEventListener('click', () => {
+                if (!teacherSettings.teacherPhone) {
+                    showToast('⚠️ Pehle Settings (⚙️) mein apna WhatsApp number save karein!');
+                    openSettingsModal();
+                    return;
+                }
+
+                const key = getMonthKey(selectedYear, selectedMonth);
+                const monthRecords = allFeeRecords.filter(r => r.monthKey === key && r.status !== 'paid');
+                const dueList = monthRecords.filter(s => {
+                    const st = getDueStatus(s, selectedYear, selectedMonth);
+                    return st === 'overdue' || st === 'due_today';
+                });
+
+                const listToSend = dueList.length > 0 ? dueList : monthRecords;
+                if (listToSend.length === 0) {
+                    showToast('Sabhi baccho ki fees jama ho chuki hai!');
+                    return;
+                }
+
+                let totalDueAmt = 0;
+                const lines = listToSend.map((s, idx) => {
+                    totalDueAmt += Number(s.fee) || 0;
+                    return `${idx + 1}. *${s.name}* (${s.studentClass}) - ₹${s.fee} (Due: ${s.dueDay} ${MONTH_NAMES[selectedMonth - 1]})`;
+                }).join('\n');
+
+                const msg = `🔔 *TUITION FEE REMINDER (${formatMonthDisplay(selectedYear, selectedMonth)})*\nNamaste ${teacherSettings.teacherName || 'Arpit'}, aaj in students se tuition fee leni hai:\n\n${lines}\n\n💰 *Total Baaki Fees: ₹${totalDueAmt.toLocaleString('en-IN')}*`;
+                const waPhone = formatPhoneForWA(teacherSettings.teacherPhone);
+                window.open(`https://wa.me/${waPhone}?text=${encodeURIComponent(msg)}`, '_blank');
+            });
+
+            // Fee Search & Filter
+            document.getElementById('feeSearchInput').addEventListener('input', (e) => {
+                feeSearchQuery = e.target.value;
+                renderFeesTab();
+            });
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('.filter-btn').forEach(b => {
+                        b.classList.remove('bg-indigo-600', 'text-white');
+                        b.classList.add('bg-white', 'text-gray-600', 'border', 'border-gray-200');
+                    });
+                    btn.classList.remove('bg-white', 'text-gray-600', 'border', 'border-gray-200');
+                    btn.classList.add('bg-indigo-600', 'text-white');
+                    feeFilter = btn.dataset.filter;
+                    renderFeesTab();
+                });
+            });
+
+            // Profile Search & Class Filter
+            document.getElementById('profileSearchInput').addEventListener('input', (e) => {
+                profileSearchQuery = e.target.value;
+                renderProfilesTab();
+            });
+            document.querySelectorAll('.class-filter-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('.class-filter-btn').forEach(b => {
+                        b.classList.remove('bg-indigo-600', 'text-white');
+                        b.classList.add('bg-white', 'text-gray-600', 'border', 'border-gray-200');
+                    });
+                    btn.classList.remove('bg-white', 'text-gray-600', 'border', 'border-gray-200');
+                    btn.classList.add('bg-indigo-600', 'text-white');
+                    profileClassFilter = btn.dataset.classFilter;
+                    renderProfilesTab();
+                });
+            });
+
+            // Settings Modal Controls
+            document.getElementById('openSettingsModalBtn').addEventListener('click', openSettingsModal);
+            document.getElementById('closeSettingsModalBtn').addEventListener('click', () => {
+                document.getElementById('settingsModal').classList.add('hidden');
+                document.getElementById('settingsModal').classList.remove('flex');
+            });
+            document.getElementById('settingsForm').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                if (!currentUser || !db) return;
+                const teacherName = document.getElementById('settingTeacherName').value.trim();
+                const teacherPhone = document.getElementById('settingTeacherPhone').value.trim();
+                try {
+                    const ref = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'settings', 'profile');
+                    await setDoc(ref, { teacherName, teacherPhone }, { merge: true });
+                    document.getElementById('settingsModal').classList.add('hidden');
+                    document.getElementById('settingsModal').classList.remove('flex');
+                    showToast('✅ Aapka WhatsApp number save ho gaya!');
+                } catch (err) {
+                    showToast('❌ Settings save nahi ho payi');
+                }
+            });
+
+            // Student Profile Modal Close & Submit
+            const closeStudentModal = () => {
+                document.getElementById('studentModal').classList.add('hidden');
+                document.getElementById('studentModal').classList.remove('flex');
+            };
+            document.getElementById('closeStudentModalBtn').addEventListener('click', closeStudentModal);
+            document.getElementById('cancelStudentBtn').addEventListener('click', closeStudentModal);
+
+            document.getElementById('studentForm').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                if (!currentUser || !db) return;
+
+                const editId = document.getElementById('editStudentProfileId').value;
+                const profileData = {
+                    name: document.getElementById('studentName').value.trim(),
+                    studentClass: document.getElementById('studentClass').value,
+                    subjects: document.getElementById('studentSubjects').value.trim(),
+                    batchTime: document.getElementById('studentBatchTime').value.trim(),
+                    fee: Number(document.getElementById('studentFee').value),
+                    dueDay: Math.min(31, Math.max(1, Number(document.getElementById('studentDueDay').value))),
+                    parentName: document.getElementById('parentName').value.trim(),
+                    parentPhone: document.getElementById('parentPhone').value.trim(),
+                    studentPhone: document.getElementById('studentPhone').value.trim(),
+                    joiningDate: document.getElementById('joiningDate').value || getTodayISO(),
+                    schoolName: document.getElementById('schoolName').value.trim(),
+                    address: document.getElementById('studentAddress').value.trim(),
+                    updatedAt: Date.now()
+                };
+
+                try {
+                    updateSyncBadge('syncing', 'Saving Profile...');
+                    if (editId) {
+                        const profRef = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'student_profiles', editId);
+                        await updateDoc(profRef, profileData);
+                        showToast('✅ Student profile update ho gaya!');
+                    } else {
+                        const newProfId = 'prof_' + Date.now() + '_' + Math.random().toString(36).substr(2, 4);
+                        const profRef = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'student_profiles', newProfId);
+                        await setDoc(profRef, { ...profileData, createdAt: Date.now() });
+
+                        // Also automatically add to current month's fee tracker!
+                        const curKey = getMonthKey(selectedYear, selectedMonth);
+                        const newFeeId = 'fee_' + Date.now() + '_' + Math.random().toString(36).substr(2, 4);
+                        const feeRef = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'fee_records', newFeeId);
+                        await setDoc(feeRef, {
+                            studentProfileId: newProfId,
+                            monthKey: curKey,
+                            name: profileData.name,
+                            studentClass: profileData.studentClass,
+                            fee: profileData.fee,
+                            dueDay: profileData.dueDay,
+                            phone: profileData.parentPhone,
+                            status: 'pending',
+                            paidDate: '',
+                            paymentMode: '',
+                            createdAt: Date.now()
+                        });
+                        showToast('✅ Student profile aur current month fee add ho gayi!');
+                    }
+                    closeStudentModal();
+                } catch (err) {
+                    console.error("Save profile error:", err);
+                    showToast('❌ Profile save karne mein error aaya');
+                }
+            });
+
+            // Profile Detail Drawer Close
+            document.getElementById('closeProfileDetailBtn').addEventListener('click', () => {
+                document.getElementById('profileDetailModal').classList.add('hidden');
+                document.getElementById('profileDetailModal').classList.remove('flex');
+            });
+
+            // Create Test Modal Open/Close/Submit
+            document.getElementById('openCreateTestModalBtn').addEventListener('click', () => {
+                document.getElementById('testForm').reset();
+                document.getElementById('editTestId').value = '';
+                document.getElementById('testDateInput').value = getTomorrowISO(); // Default to tomorrow for 1-day advance notice
+                document.getElementById('testTimeInput').value = '5:00 PM';
+                document.getElementById('testTotalMarks').value = '20';
+                const modal = document.getElementById('testModal');
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            });
+
+            document.getElementById('closeTestModalBtn').addEventListener('click', () => {
+                document.getElementById('testModal').classList.add('hidden');
+                document.getElementById('testModal').classList.remove('flex');
+            });
+
+            document.getElementById('testForm').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                if (!currentUser || !db) return;
+
+                const testData = {
+                    testDate: document.getElementById('testDateInput').value,
+                    testTime: document.getElementById('testTimeInput').value.trim() || '5:00 PM',
+                    targetClass: document.getElementById('testTargetClass').value,
+                    totalMarks: Number(document.getElementById('testTotalMarks').value),
+                    subject: document.getElementById('testSubjectInput').value.trim(),
+                    topic: document.getElementById('testTopicInput').value.trim(),
+                    marks: {},
+                    remarks: {},
+                    notifiedParents: {},
+                    createdAt: Date.now()
+                };
+
+                try {
+                    const testId = 'test_' + Date.now();
+                    const ref = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'tests', testId);
+                    await setDoc(ref, testData);
+                    document.getElementById('testModal').classList.add('hidden');
+                    document.getElementById('testModal').classList.remove('flex');
+                    showToast('✅ Test schedule ho gaya! Ab parents ko WhatsApp alert bhej sakte hain.');
+                } catch (err) {
+                    showToast('❌ Test save karne mein error aaya');
+                }
+            });
+
+            // Close Test Notify Modal & Marks Modal
+            document.getElementById('closeTestNotifyModalBtn').addEventListener('click', () => {
+                document.getElementById('testNotifyModal').classList.add('hidden');
+                document.getElementById('testNotifyModal').classList.remove('flex');
+            });
+            document.getElementById('closeMarksModalBtn').addEventListener('click', () => {
+                document.getElementById('marksModal').classList.add('hidden');
+                document.getElementById('marksModal').classList.remove('flex');
+            });
+
+            // Save All Marks Button
+            document.getElementById('saveAllMarksBtn').addEventListener('click', async () => {
+                if (!activeMarksTestId || !currentUser || !db) return;
+                const test = scheduledTests.find(t => t.id === activeMarksTestId);
+                if (!test) return;
+
+                const updatedMarks = { ...(test.marks || {}) };
+                const updatedRemarks = { ...(test.remarks || {}) };
+
+                document.querySelectorAll('.mark-score-input').forEach(inp => {
+                    const profId = inp.dataset.profId;
+                    const val = inp.value.trim();
+                    if (val === '') delete updatedMarks[profId];
+                    else updatedMarks[profId] = Number(val);
+                });
+
+                document.querySelectorAll('.mark-remark-input').forEach(inp => {
+                    const profId = inp.dataset.profId;
+                    updatedRemarks[profId] = inp.value.trim();
+                });
+
+                try {
+                    updateSyncBadge('syncing', 'Saving Marks...');
+                    const ref = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'tests', activeMarksTestId);
+                    await updateDoc(ref, { marks: updatedMarks, remarks: updatedRemarks });
+                    showToast('✅ Sabhi marks cloud mein save ho gaye!');
+                } catch (err) {
+                    showToast('❌ Marks save karne mein error aaya');
+                }
+            });
+
+            // Close Payment & Confirm Modals
+            document.getElementById('closePaymentModalBtn').addEventListener('click', () => {
+                document.getElementById('paymentModal').classList.add('hidden');
+                document.getElementById('paymentModal').classList.remove('flex');
+            });
+            document.getElementById('confirmCancelBtn').addEventListener('click', () => {
+                document.getElementById('confirmModal').classList.add('hidden');
+                document.getElementById('confirmModal').classList.remove('flex');
+            });
+            document.getElementById('confirmOkBtn').addEventListener('click', () => {
+                document.getElementById('confirmModal').classList.add('hidden');
+                document.getElementById('confirmModal').classList.remove('flex');
+                if (confirmCallback) confirmCallback();
+            });
+
+            // Full JSON Export & Restore
+            document.getElementById('exportBtn').addEventListener('click', () => {
+                const payload = {
+                    exportedAt: new Date().toISOString(),
+                    teacherSettings,
+                    studentProfiles,
+                    allFeeRecords,
+                    scheduledTests
+                };
+                const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `Arpit_Tuition_Complete_Backup_${getTodayISO()}.json`;
+                a.click();
+                URL.revokeObjectURL(url);
+                showToast('⬇️ Complete backup file download ho gayi!');
+            });
+
+            document.getElementById('importInput').addEventListener('change', (e) => {
+                const file = e.target.files[0];
+                if (!file || !currentUser || !db) return;
+                const reader = new FileReader();
+                reader.onload = async (ev) => {
+                    try {
+                        const data = JSON.parse(ev.target.result);
+                        const batch = writeBatch(db);
+                        if (Array.isArray(data.studentProfiles)) {
+                            data.studentProfiles.forEach(p => {
+                                batch.set(doc(db, 'artifacts', appId, 'users', currentUser.uid, 'student_profiles', p.id), p);
+                            });
+                        }
+                        if (Array.isArray(data.allFeeRecords)) {
+                            data.allFeeRecords.forEach(f => {
+                                batch.set(doc(db, 'artifacts', appId, 'users', currentUser.uid, 'fee_records', f.id), f);
+                            });
+                        }
+                        if (Array.isArray(data.scheduledTests)) {
+                            data.scheduledTests.forEach(t => {
+                                batch.set(doc(db, 'artifacts', appId, 'users', currentUser.uid, 'tests', t.id), t);
+                            });
+                        }
+                        await batch.commit();
+                        showToast('✅ Backup cloud mein restore ho gaya!');
+                    } catch (err) {
+                        showToast('❌ Backup file valid nahi hai');
+                    }
+                };
+                reader.readAsText(file);
+                e.target.value = '';
+            });
+        }
+
+        // =================================================================
+        // GLOBAL WINDOW ACTIONS (CALLED FROM INLINE ONCLICK HANDLERS)
+        // =================================================================
+        window.openApproveRegModal = function(regId) {
+            const reg = publicRegistrations.find(r => r.id === regId);
+            if (!reg) return;
+            document.getElementById('approveRegDocId').value = regId;
+            document.getElementById('approveRegFee').value = '';
+            document.getElementById('approveRegDueDay').value = new Date().getDate();
+
+            document.getElementById('approveRegDetailsBox').innerHTML = `
+                <p><span class="text-gray-500">Student:</span> <strong>${escapeHtml(reg.name)} (${escapeHtml(reg.studentClass)})</strong></p>
+                <p><span class="text-gray-500">Subjects & Batch:</span> <strong>${escapeHtml(reg.subjects || '-')} ${reg.batchTime ? '• ' + escapeHtml(reg.batchTime) : ''}</strong></p>
+                <p><span class="text-gray-500">Parent:</span> <strong>${escapeHtml(reg.parentName || '-')} (${escapeHtml(reg.parentPhone || '-')})</strong></p>
+                <p><span class="text-gray-500">School:</span> <strong>${escapeHtml(reg.schoolName || '-')}</strong></p>
+                <p><span class="text-gray-500">Address:</span> <strong>${escapeHtml(reg.address || '-')}</strong></p>
+            `;
+
+            const modal = document.getElementById('approveRegModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        };
+
+        function openSettingsModal() {
+            document.getElementById('settingTeacherName').value = teacherSettings.teacherName || 'Arpit Verma';
+            document.getElementById('settingTeacherPhone').value = teacherSettings.teacherPhone || '';
+            const modal = document.getElementById('settingsModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        window.openStudentFormModal = function(profileId = null) {
+            const form = document.getElementById('studentForm');
+            form.reset();
+            document.getElementById('editStudentProfileId').value = profileId || '';
+
+            if (profileId) {
+                const prof = studentProfiles.find(p => p.id === profileId);
+                if (!prof) return;
+                document.getElementById('modalTitle').textContent = 'Student Profile Edit Karein';
+                document.getElementById('studentName').value = prof.name || '';
+                document.getElementById('studentClass').value = prof.studentClass || 'Class 8';
+                document.getElementById('studentSubjects').value = prof.subjects || '';
+                document.getElementById('studentBatchTime').value = prof.batchTime || '';
+                document.getElementById('studentFee').value = prof.fee || '';
+                document.getElementById('studentDueDay').value = prof.dueDay || 5;
+                document.getElementById('parentName').value = prof.parentName || '';
+                document.getElementById('parentPhone').value = prof.parentPhone || '';
+                document.getElementById('studentPhone').value = prof.studentPhone || '';
+                document.getElementById('joiningDate').value = prof.joiningDate || '';
+                document.getElementById('schoolName').value = prof.schoolName || '';
+                document.getElementById('studentAddress').value = prof.address || '';
+            } else {
+                document.getElementById('modalTitle').textContent = 'Naya Student Profile Banayein';
+                document.getElementById('studentDueDay').value = new Date().getDate();
+                document.getElementById('joiningDate').value = getTodayISO();
+            }
+
+            const modal = document.getElementById('studentModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        };
+
+        window.openProfileDetailModal = function(profileId) {
+            const prof = studentProfiles.find(p => p.id === profileId);
+            if (!prof) return;
+
+            document.getElementById('viewProfName').textContent = prof.name;
+            document.getElementById('viewProfClass').textContent = prof.studentClass;
+            document.getElementById('viewProfSubjectsBatch').textContent = `${prof.subjects || 'All Subjects'} ${prof.batchTime ? '• ' + prof.batchTime : ''}`;
+
+            document.getElementById('viewProfBody').innerHTML = `
+                <div class="grid grid-cols-2 gap-2.5 bg-gray-50 p-3 rounded-2xl border border-gray-100">
+                    <div><span class="text-gray-400 block">Parent / Guardian</span><strong class="text-gray-800">${escapeHtml(prof.parentName || '-')}</strong></div>
+                    <div><span class="text-gray-400 block">Parent WhatsApp</span><strong class="text-green-700">${escapeHtml(prof.parentPhone || '-')}</strong></div>
+                    <div><span class="text-gray-400 block">Monthly Fee</span><strong class="text-indigo-700">₹${prof.fee} (Due: ${prof.dueDay}th)</strong></div>
+                    <div><span class="text-gray-400 block">Student Phone</span><strong class="text-gray-800">${escapeHtml(prof.studentPhone || 'N/A')}</strong></div>
+                    <div><span class="text-gray-400 block">School Name</span><strong class="text-gray-800">${escapeHtml(prof.schoolName || 'N/A')}</strong></div>
+                    <div><span class="text-gray-400 block">Joining Date</span><strong class="text-gray-800">${formatDisplayDate(prof.joiningDate) || 'N/A'}</strong></div>
+                    <div class="col-span-2"><span class="text-gray-400 block">Address</span><strong class="text-gray-800">${escapeHtml(prof.address || 'N/A')}</strong></div>
+                </div>
+            `;
+
+            // Build Test History for this student
+            const historyEl = document.getElementById('viewProfTestHistory');
+            const studentTests = scheduledTests.filter(t => t.marks && t.marks[prof.id] !== undefined && t.marks[prof.id] !== '');
+
+            if (studentTests.length === 0) {
+                historyEl.innerHTML = `<p class="text-xs text-gray-400 bg-gray-50 p-3 rounded-xl text-center">Is student ka abhi koi test score record nahi hai.</p>`;
+            } else {
+                historyEl.innerHTML = studentTests.map(t => {
+                    const obt = Number(t.marks[prof.id]);
+                    const tot = Number(t.totalMarks) || 100;
+                    const pct = Math.round((obt / tot) * 100);
+                    const gradeColor = pct >= 75 ? 'text-emerald-700 bg-emerald-50' : (pct >= 40 ? 'text-amber-700 bg-amber-50' : 'text-rose-700 bg-rose-50');
+                    return `
+                        <div class="flex items-center justify-between p-2.5 bg-white border border-gray-100 rounded-xl">
+                            <div>
+                                <p class="font-bold text-gray-800 text-xs">${escapeHtml(t.subject)}: ${escapeHtml(t.topic)}</p>
+                                <p class="text-[11px] text-gray-400">${formatDisplayDate(t.testDate)}</p>
+                            </div>
+                            <div class="text-right">
+                                <span class="px-2 py-0.5 rounded-md font-bold text-xs ${gradeColor}">${obt}/${tot} (${pct}%)</span>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            document.getElementById('viewProfEditBtn').onclick = () => {
+                document.getElementById('profileDetailModal').classList.add('hidden');
+                document.getElementById('profileDetailModal').classList.remove('flex');
+                openStudentFormModal(prof.id);
+            };
+
+            document.getElementById('viewProfWhatsAppBtn').onclick = () => {
+                const waPhone = formatPhoneForWA(prof.parentPhone);
+                const msg = `Namaste ${prof.parentName || 'Parent'}! 🙏 - ${teacherSettings.teacherName || 'Arpit Verma'}`;
+                window.open(waPhone ? `https://wa.me/${waPhone}?text=${encodeURIComponent(msg)}` : `https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
+            };
+
+            const modal = document.getElementById('profileDetailModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        };
+
+        window.deleteStudentProfile = function(profileId) {
+            showConfirm('Profile Delete Karein?', 'Kya aap is student ka master profile delete karna chahte hain?', async () => {
+                if (!currentUser || !db) return;
+                try {
+                    await deleteDoc(doc(db, 'artifacts', appId, 'users', currentUser.uid, 'student_profiles', profileId));
+                    showToast('🗑️ Student profile delete ho gaya');
+                } catch (err) {
+                    showToast('❌ Delete karne mein error aaya');
+                }
+            });
+        };
+
+        // Fee Payment Handlers
+        window.openPaymentModal = function(feeId) {
+            const rec = allFeeRecords.find(r => r.id === feeId);
+            if (!rec) return;
+            activePaymentFeeId = feeId;
+            document.getElementById('payModalStudentName').textContent = `${rec.name} (${rec.studentClass})`;
+            document.getElementById('payModalAmount').textContent = `Amount: ₹${rec.fee} • ${formatMonthDisplay(selectedYear, selectedMonth)}`;
+            document.getElementById('paymentDateInput').value = getTodayISO();
+
+            const modal = document.getElementById('paymentModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        };
+
+        window.confirmPayment = async function(mode) {
+            if (!activePaymentFeeId || !currentUser || !db) return;
+            const paidDate = document.getElementById('paymentDateInput').value || getTodayISO();
+            try {
+                await updateDoc(doc(db, 'artifacts', appId, 'users', currentUser.uid, 'fee_records', activePaymentFeeId), {
+                    status: 'paid',
+                    paidDate,
+                    paymentMode: mode
+                });
+                showToast(`✅ Fees (${mode}) jama ho gayi!`);
+            } catch (err) {
+                showToast('❌ Payment update error');
+            }
+            document.getElementById('paymentModal').classList.add('hidden');
+            document.getElementById('paymentModal').classList.remove('flex');
+            activePaymentFeeId = null;
+        };
+
+        window.undoPayment = function(feeId) {
+            showConfirm('Payment Undo Karein?', 'Kya aap is fees ko wapas Pending karna chahte hain?', async () => {
+                if (!currentUser || !db) return;
+                await updateDoc(doc(db, 'artifacts', appId, 'users', currentUser.uid, 'fee_records', feeId), {
+                    status: 'pending', paidDate: '', paymentMode: ''
+                });
+                showToast('↩️ Status wapas Pending ho gaya');
+            });
+        };
+
+        window.deleteFeeRecord = function(feeId) {
+            showConfirm('Fee Record Hatayein?', 'Kya aap is mahine ki fee list se is entry ko hatana chahte hain?', async () => {
+                if (!currentUser || !db) return;
+                await deleteDoc(doc(db, 'artifacts', appId, 'users', currentUser.uid, 'fee_records', feeId));
+                showToast('🗑️ Entry hata di gayi');
+            });
+        };
+
+        window.sendParentFeeWhatsApp = function(feeId) {
+            const rec = allFeeRecords.find(r => r.id === feeId);
+            if (!rec) return;
+            const prof = studentProfiles.find(p => p.id === rec.studentProfileId || p.name.toLowerCase() === rec.name.toLowerCase());
+            const parentName = prof?.parentName || 'Parent';
+            const rawPhone = prof?.parentPhone || rec.phone || '';
+            const monthLabel = formatMonthDisplay(selectedYear, selectedMonth);
+
+            const msg = `Namaste *${parentName}*! 🙏\nYeh ek polite reminder hai ki aapke bacche *${rec.name}* (${rec.studentClass}) ki *${monthLabel}* mahine ki tuition fee *₹${rec.fee}* (Due Date: ${rec.dueDay} ${MONTH_NAMES[selectedMonth - 1]}) pending hai.\nKripya samay par jama kar dein. Dhanyavaad!\n- *${teacherSettings.teacherName || 'Arpit Verma'}*`;
+            const waPhone = formatPhoneForWA(rawPhone);
+            window.open(waPhone ? `https://wa.me/${waPhone}?text=${encodeURIComponent(msg)}` : `https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
+        };
+
+        // Test 1-Day Advance Notification Queue Modal
+        window.openTestNotifyModal = function(testId) {
+            const test = scheduledTests.find(t => t.id === testId);
+            if (!test) return;
+            activeNotifyTestId = testId;
+
+            const eligible = studentProfiles.filter(p => test.targetClass === 'All' || p.studentClass === test.targetClass);
+            const notifiedMap = test.notifiedParents || {};
+            const isTomorrow = test.testDate === getTomorrowISO();
+
+            document.getElementById('notifyModalSubtitle').textContent = 
+                `${test.subject} (${test.topic}) • ${formatDisplayDate(test.testDate)} at ${test.testTime}`;
+
+            const listEl = document.getElementById('testNotifyStudentList');
+            if (eligible.length === 0) {
+                listEl.innerHTML = `<p class="text-xs text-gray-500 text-center py-6">${test.targetClass} mein abhi koi student profile add nahi hai.</p>`;
+            } else {
+                listEl.innerHTML = eligible.map(prof => {
+                    const isSent = !!notifiedMap[prof.id];
+                    return `
+                        <div class="flex items-center justify-between gap-2 p-3 bg-gray-50 rounded-2xl border border-gray-100">
+                            <div>
+                                <p class="font-bold text-gray-900 text-xs">${escapeHtml(prof.name)} <span class="text-indigo-600">(${escapeHtml(prof.studentClass)})</span></p>
+                                <p class="text-[11px] text-gray-500">Parent: ${escapeHtml(prof.parentName || 'N/A')} • ${escapeHtml(prof.parentPhone || 'No Phone')}</p>
+                            </div>
+                            <button onclick="sendSingleParentTestAlert('${test.id}', '${prof.id}', ${isTomorrow})" 
+                                class="px-3 py-2 ${isSent ? 'bg-emerald-100 text-emerald-800' : 'bg-green-600 text-white'} text-xs font-bold rounded-xl shrink-0">
+                                ${isSent ? '✅ Sent Again' : '📲 WhatsApp Bhejein'}
+                            </button>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            const modal = document.getElementById('testNotifyModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        };
+
+        window.sendSingleParentTestAlert = async function(testId, profId, isTomorrow) {
+            const test = scheduledTests.find(t => t.id === testId);
+            const prof = studentProfiles.find(p => p.id === profId);
+            if (!test || !prof) return;
+
+            const dayWord = isTomorrow ? 'kal' : 'aaj';
+            const msg = `Namaste *${prof.parentName || 'Parent'}*! 🙏\nYeh suchna hai ki *${dayWord} (${formatDisplayDate(test.testDate)})* ko *${prof.name}* (${prof.studentClass}) ka Tuition Test hoga:\n\n📘 *Subject:* ${test.subject}\n📝 *Chapter/Topic:* ${test.topic}\n⏰ *Timing:* ${test.testTime || '5:00 PM'}\n🎯 *Total Marks:* ${test.totalMarks}\n\nKripya bacche ko achhe se taiyari karne ke liye kahein. Dhanyavaad!\n- *${teacherSettings.teacherName || 'Arpit Verma'}*`;
+
+            const waPhone = formatPhoneForWA(prof.parentPhone);
+            window.open(waPhone ? `https://wa.me/${waPhone}?text=${encodeURIComponent(msg)}` : `https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
+
+            // Mark parent as notified in Firestore
+            if (currentUser && db) {
+                const updatedNotified = { ...(test.notifiedParents || {}), [profId]: true };
+                await updateDoc(doc(db, 'artifacts', appId, 'users', currentUser.uid, 'tests', testId), {
+                    notifiedParents: updatedNotified
+                });
+                openTestNotifyModal(testId);
+            }
+        };
+
+        // Marks Update & Send Result WhatsApp Modal
+        window.openMarksModal = function(testId) {
+            const test = scheduledTests.find(t => t.id === testId);
+            if (!test) return;
+            activeMarksTestId = testId;
+
+            document.getElementById('marksModalTitle').textContent = `📊 ${test.subject} (${test.topic})`;
+            document.getElementById('marksModalSubtitle').textContent = `Date: ${formatDisplayDate(test.testDate)} • Max Marks: ${test.totalMarks}`;
+
+            const eligible = studentProfiles.filter(p => test.targetClass === 'All' || p.studentClass === test.targetClass);
+            const marksMap = test.marks || {};
+            const remarksMap = test.remarks || {};
+
+            const listEl = document.getElementById('marksEntryList');
+            if (eligible.length === 0) {
+                listEl.innerHTML = `<p class="text-xs text-gray-500 text-center py-6">Is class mein koi student profile nahi hai.</p>`;
+            } else {
+                listEl.innerHTML = eligible.map(prof => {
+                    const currentVal = marksMap[prof.id] !== undefined ? marksMap[prof.id] : '';
+                    const currentRemark = remarksMap[prof.id] || '';
+                    return `
+                        <div class="p-3.5 bg-gray-50 rounded-2xl border border-gray-200 space-y-2.5">
+                            <div class="flex items-center justify-between gap-2">
+                                <div>
+                                    <p class="font-bold text-gray-900 text-sm">${escapeHtml(prof.name)} <span class="text-xs font-semibold text-indigo-600">(${escapeHtml(prof.studentClass)})</span></p>
+                                    <p class="text-[11px] text-gray-500">Parent: ${escapeHtml(prof.parentName || 'N/A')}</p>
+                                </div>
+                                <div class="flex items-center gap-1.5">
+                                    <input type="number" step="0.5" min="0" max="${test.totalMarks}" data-prof-id="${prof.id}" value="${currentVal}" placeholder="Marks"
+                                        class="mark-score-input w-20 px-2.5 py-2 bg-white border border-indigo-300 rounded-xl text-sm font-bold text-center focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                                    <span class="text-xs font-bold text-gray-500">/ ${test.totalMarks}</span>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <input type="text" data-prof-id="${prof.id}" value="${escapeHtml(currentRemark)}" placeholder="Remark (e.g. Good job / Practice more)"
+                                    class="mark-remark-input flex-1 px-3 py-1.5 bg-white border border-gray-200 rounded-xl text-xs">
+                                <button type="button" onclick="sendTestResultWhatsApp('${test.id}', '${prof.id}')" 
+                                    class="px-3 py-1.5 bg-green-600 hover:bg-green-700 text-white text-xs font-bold rounded-xl shrink-0 flex items-center gap-1">
+                                    <span>📲</span> Result Bhejein
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            const modal = document.getElementById('marksModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        };
+
+        window.sendTestResultWhatsApp = function(testId, profId) {
+            const test = scheduledTests.find(t => t.id === testId);
+            const prof = studentProfiles.find(p => p.id === profId);
+            if (!test || !prof) return;
+
+            // Read live value from input box so teacher can send immediately
+            const scoreInput = document.querySelector(`.mark-score-input[data-prof-id="${profId}"]`);
+            const remarkInput = document.querySelector(`.mark-remark-input[data-prof-id="${profId}"]`);
+            const obtained = scoreInput ? scoreInput.value.trim() : (test.marks?.[profId] ?? '');
+            const remark = remarkInput ? remarkInput.value.trim() : (test.remarks?.[profId] ?? '');
+
+            if (obtained === '') {
+                showToast('⚠️ Pehle is bacche ke marks bharein!');
+                return;
+            }
+
+            const tot = Number(test.totalMarks) || 100;
+            const pct = Math.round((Number(obtained) / tot) * 100);
+            const grade = pct >= 85 ? 'A+ (Excellent 🌟)' : (pct >= 70 ? 'A (Very Good 👍)' : (pct >= 50 ? 'B (Good)' : 'Needs Improvement 📚'));
+
+            const msg = `📊 *TUITION TEST RESULT*\nNamaste *${prof.parentName || 'Parent'}*! 🙏\nAapke bacche *${prof.name}* (${prof.studentClass}) ka test result:\n\n📘 *Subject:* ${test.subject}\n📝 *Topic:* ${test.topic}\n📅 *Date:* ${formatDisplayDate(test.testDate)}\n🎯 *Marks Obtained:* *${obtained} / ${tot} (${pct}%)*\n🏅 *Performance:* ${grade}${remark ? `\n💬 *Teacher Remark:* ${remark}` : ''}\n\nDhanyavaad!\n- *${teacherSettings.teacherName || 'Arpit Verma'}*`;
+
+            const waPhone = formatPhoneForWA(prof.parentPhone);
+            window.open(waPhone ? `https://wa.me/${waPhone}?text=${encodeURIComponent(msg)}` : `https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
+        };
+
+        window.deleteTest = function(testId) {
+            showConfirm('Test Delete Karein?', 'Kya aap is test aur iske marks ko delete karna chahte hain?', async () => {
+                if (!currentUser || !db) return;
+                await deleteDoc(doc(db, 'artifacts', appId, 'users', currentUser.uid, 'tests', testId));
+                showToast('🗑️ Test delete ho gaya');
+            });
+        };
+
+        function showConfirm(title, message, onConfirm) {
+            document.getElementById('confirmTitle').textContent = title;
+            document.getElementById('confirmMessage').textContent = message;
+            confirmCallback = onConfirm;
+            const modal = document.getElementById('confirmModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            toast.textContent = msg;
+            toast.classList.remove('opacity-0');
+            setTimeout(() => toast.classList.add('opacity-0'), 2600);
+        }
+
+        function formatDisplayDate(dateStr) {
+            if (!dateStr) return '';
+            const parts = dateStr.split('-');
+            if (parts.length !== 3) return dateStr;
+            const mIdx = parseInt(parts[1], 10) - 1;
+            return `${parts[2]} ${MONTH_NAMES[mIdx] || parts[1]} ${parts[0]}`;
+        }
+
+        function escapeHtml(text) {
+            if (text === null || text === undefined) return '';
+            const div = document.createElement('div');
+            div.textContent = String(text);
+            return div.innerHTML;
+        }
+    </script>
+</body>
+</html>
